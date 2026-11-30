@@ -1,24 +1,26 @@
-<p align="center"><img src="assets/branding/atlas-electoral.png" alt="Portada del Atlas y comparación de dos secciones en vista dividida" width="100%"></p>
+# Atlas Electoral de Costa Rica
 
-# Atlas Electoral de Costa Rica · 1953–2026
+**Resultados, representación y trayectorias electorales · 1953–2026**
 
-**19 elecciones · 7 provincias · 9 bases · 22 secciones temáticas**
+El Atlas reúne 19 elecciones, las siete provincias, nueve bases y 22 secciones. Permite seguir una serie histórica, consultar el escrutinio de una elección, comparar dos vistas y llevar los registros detrás de una gráfica a SQL o Python.
 
-El Atlas integra resultados de Presidencia y Diputaciones, participación y escrutinio, candidaturas, representación, identidades partidarias y territorios en una aplicación interactiva. Se desarrolló en el marco de la Práctica Profesional de Ciencias Políticas en el Instituto de Formación y Estudios en Democracia del Tribunal Supremo de Elecciones (IFED–TSE).
+**[Abrir el Atlas en GitHub Pages](https://juaniflls.github.io/atlas-electoral-costa-rica/)** · [Ediciones en GitHub](https://github.com/juaniflls/atlas-electoral-costa-rica/releases) · [Manual técnico](docs/MANUAL_TECNICO.md) · [Cuaderno generador](Atlas_Electoral_Generador.ipynb)
 
-**Juan Ignacio Garbanzo Fallas** · [LinkedIn](https://www.linkedin.com/in/juan-ignacio-garbanzo-fallas-34ba65219) · [GitHub](https://github.com/juaniflls)
+<p align="center"><img src="assets/branding/atlas-electoral.png" alt="Atlas Electoral y comparación de dos secciones en vista dividida" width="100%"></p>
 
-| Ruta | Acceso |
-|:--|:--|
-| Aplicación en GitHub Pages | [Abrir el Atlas](https://juaniflls.github.io/atlas-electoral-costa-rica/) |
-| Aplicación local | `index.html`, generado desde el cuaderno |
-| Generador reproducible | [Atlas_Electoral_Generador.ipynb](Atlas_Electoral_Generador.ipynb) |
-| Mantenimiento y despliegue | [Manual técnico](docs/MANUAL_TECNICO.md) |
-| Edición del software | 1.0.0 |
+## Empieza por una pregunta
 
-## Contenido
+| Si quieres saber… | Abre… |
+| --- | --- |
+| ¿Qué pasó en una elección? | [Presidencia y Asamblea](#07--presidencia-y-asamblea) para fórmula electa, hemiciclo y escrutinio territorial. |
+| ¿Cómo cambiaron la participación y la competencia? | [Participación](#02--participación), [Competencia](#03--competencia) y [Presidencia / diputaciones](#04--presidencia--diputaciones). |
+| ¿Cómo compitieron los partidos y las personas? | [Partidos y territorio](#08--partidos-y-territorio), [Candidaturas](#09--candidaturas) y [Personas y trayectorias](#11--personas-y-trayectorias). |
+| ¿Cómo puedo verificar una cifra o extraer datos? | [Explorador de datos](#20--explorador-de-datos) y [Visualizador de datos](#21--visualizador-de-datos). |
+| ¿Cómo comparo consultas lado a lado? | [Guía integrada y vista dividida](#guía-integrada-y-vista-dividida). |
 
-[Fuentes](#cobertura-y-fuentes) · [Controles y guía](#cómo-se-recorre-el-atlas) · [Todas las secciones y capturas](#recorrido-completo) · [Método](#definiciones-y-lectura-responsable) · [Reproducción](#reproducción-local-y-publicación) · [Citación](#licencia-y-cita)
+**Índice** · [Cobertura y fuentes](#cobertura-y-fuentes) · [Las 22 secciones y sus capturas](#recorrido-completo) · [Inventario de paneles y tablas](docs/CATALOGO_VISUAL.md) · [Indicadores](#definiciones-y-lectura-responsable) · [Reproducción](#reproducción-local-y-publicación) · [Citación](#licencia-y-cita)
+
+Desarrollado por **Juan Ignacio Garbanzo Fallas** en el marco de la Práctica Profesional de Ciencias Políticas en el IFED–TSE. [LinkedIn](https://www.linkedin.com/in/juan-ignacio-garbanzo-fallas-34ba65219) · [GitHub](https://github.com/juaniflls)
 
 ## Cobertura y fuentes
 
@@ -28,15 +30,15 @@ Las segundas rondas presidenciales son una población específica de consulta. N
 
 | Fuente incorporada | Archivo | Aporta |
 |---|---|---|
-| Resultados legislativos | [Base_Electoral_Diputaciones_1953-2026.xlsx](Base_Electoral_Diputaciones_1953-2026.xlsx) | Sufragios, escrutinio y resultados por elección y territorio. |
-| Resultados presidenciales | [Base_Electoral_Presidencial_1953-2026.xlsx](Base_Electoral_Presidencial_1953-2026.xlsx) | Competencia presidencial, rondas y comparación con Diputaciones. |
-| Candidaturas legislativas | [Base_Final_Candidaturas_Diputaciones_1953-2026.xlsx](Base_Final_Candidaturas_Diputaciones_1953-2026.xlsx) | Personas, cargos, condición de candidatura, partido, provincia, posición y resultado registrado. |
-| Fórmulas presidenciales | [Base_Final_Candidaturas_Presidenciales_1953-2026.xlsx](Base_Final_Candidaturas_Presidenciales_1953-2026.xlsx) | Presidencia, vicepresidencias y fórmulas documentadas. |
-| Diputaciones electas | [Base_Final_Diputaciones_Electas_1953-2026.xlsx](Base_Final_Diputaciones_Electas_1953-2026.xlsx) | Cámara electa y verificación de resultados nominales. |
-| Diseño de papeletas legislativas | [Base_Final_Diseno_Papeletas_Diputaciones_1953-2026.xlsx](Base_Final_Diseno_Papeletas_Diputaciones_1953-2026.xlsx) | Características documentales de las papeletas legislativas. |
-| Diseño de papeletas presidenciales | [Libro fuente](Base_Final_Diseno_Papeletas_Presidenciales_1953-2026.xlsx) | Familias, características y segunda ronda cuando corresponde. |
-| Partidos políticos | [Base_Final_Partidos_Politicos_1953-2026.xlsx](Base_Final_Partidos_Politicos_1953-2026.xlsx) | Denominaciones y atributos partidarios documentados. |
-| Registros de cancelación | [Base_partidos_cancelados.xlsx](Base_partidos_cancelados.xlsx) | Denominaciones, fechas e intervalos registrales y coincidencias para revisión. |
+| Resultados legislativos | `Base_Electoral_Diputaciones_1953-2026.xlsx` | Sufragios, escrutinio y resultados por elección y territorio. |
+| Resultados presidenciales | `Base_Electoral_Presidencial_1953-2026.xlsx` | Competencia presidencial, rondas y comparación con Diputaciones. |
+| Candidaturas legislativas | `Base_Final_Candidaturas_Diputaciones_1953-2026.xlsx` | Personas, cargos, condición de candidatura, partido, provincia, posición y resultado registrado. |
+| Fórmulas presidenciales | `Base_Final_Candidaturas_Presidenciales_1953-2026.xlsx` | Presidencia, vicepresidencias y fórmulas documentadas. |
+| Diputaciones electas | `Base_Final_Diputaciones_Electas_1953-2026.xlsx` | Cámara electa y verificación de resultados nominales. |
+| Diseño de papeletas legislativas | `Base_Final_Diseno_Papeletas_Diputaciones_1953-2026.xlsx` | Características documentales de las papeletas legislativas. |
+| Diseño de papeletas presidenciales | `Base_Final_Diseno_Papeletas_Presidenciales_1953-2026.xlsx` | Familias, características y segunda ronda cuando corresponde. |
+| Partidos políticos | `Base_Final_Partidos_Politicos_1953-2026.xlsx` | Denominaciones y atributos partidarios documentados. |
+| Registros de cancelación | `Base_partidos_cancelados.xlsx` | Denominaciones, fechas e intervalos registrales y coincidencias para revisión. |
 
 Los Excel originales se conservan sin reescritura. El manifiesto de fuentes generado registra el nombre, tamaño y SHA-256 de cada uno. La geometría provincial y las divisas de referencia se conservan en `recursos/`; no constituyen una base adicional de resultados electorales. Los nombres de archivo se resuelven mediante las rutinas de compatibilidad del notebook: no es necesario renombrar las fuentes manualmente para cada módulo histórico.
 
@@ -86,11 +88,13 @@ No todos los textos impresos son un enlace ni todas las capas visuales tienen el
 
 - Las matrices históricas sitúan las elecciones en el eje horizontal; las categorías y territorios se leen por filas.
 - Las provincias conservan colores de referencia cuando el color identifica territorio; cuando identifica partido o magnitud, la leyenda y el cursor indican su significado.
-- En las vistas territoriales se respeta la jerarquía provincia → cantón → distrito para no repetir etiquetas hostiles ni perder contexto.
+- En las vistas territoriales se respeta la jerarquía provincia → cantón → distrito para no repetir etiquetas repetidas ni perder contexto.
 - Un color de ganador representa el primer lugar por votos; una mayoría de cantones o distritos responde a otro denominador.
 - Las exportaciones incorporan título y contexto. La lectura de una figura incluye su subtítulo, notas y tabla de respaldo.
 
 ## Recorrido completo
+
+Las tablas describen los controles y las familias de visualizaciones por sección. El [catálogo visual](docs/CATALOGO_VISUAL.md) recoge los títulos observados en la interfaz. Las 37 capturas se abren al desplegar cada galería.
 
 ### 00 · Inicio y guía de uso
 
@@ -600,21 +604,41 @@ Los puentes de carrera muestran origen, destino y resultado agrupados por person
 
 ### 20 · Explorador de datos
 
-Construir consultas y descargas verificables de las tablas que alimentan el Atlas.
+El Explorador es el espacio de consulta y extracción del Atlas. Sirve para obtener los registros detrás de un indicador, preparar una tabla propia y llevar el resultado a una gráfica. Tiene dos entradas que trabajan con conjuntos distintos.
 
-| Figura, vista o función | Qué permite analizar |
-|---|---|
-| **Centro de datos: consulta personalizada** | Selección del conjunto, arena, población y texto de búsqueda. |
-| **Filtros de resultados y candidaturas** | Provincia, partido, año, sexo, condición y resultado cuando existen en la tabla. |
-| **Selector de columnas** | Mostrar, ocultar, seleccionar todas o limpiar columnas exportables. |
-| **Tabla consultable** | Vista de filas y columnas seleccionadas, con información del conjunto y filtros. |
-| **Descarga de selección** | CSV de la consulta activa; no confundir con la descarga de la tabla completa. |
-| **Descargas temáticas y fuentes originales** | Acceso a conjuntos derivados y al paquete de bases disponible en el proyecto. |
-| **Conciliación de nombres** | Decisiones nominales y registros de auditoría para revisar cómo se vinculan las personas. |
+| Entrada | Qué resuelve | Qué entrega |
+| --- | --- | --- |
+| **Centro de datos** | Consultas sin código sobre participación y escrutinio, votos por partido y territorio, primeros lugares, distancia entre elecciones y candidaturas. | Registros, resumen por dimensión o cruce de filas y columnas. Descarga la selección en CSV o JSON. |
+| **Catálogo y consola** | Acceso a hojas de los nueve Excel y a tablas derivadas, con nombres de columnas, archivo, hoja y cantidad de registros. | Consultas SQLite, DataFrames de pandas, salidas de texto y gráficas que se pueden abrir en el Visualizador. |
 
-**Interacción y lectura:** Los controles se adaptan al esquema de cada conjunto. La aplicación ofrece descargas locales; algunos archivos auxiliares requieren conservar la carpeta salidas junto al HTML.
+#### Consultar y descargar sin programar
 
-**Consola SQL y Python.** El catálogo muestra fuentes, hojas, columnas y filas. SQL local usa SQLite; con Python se puede usar `tabla("metricas")`, `sql(...)`, `%%sql` y `graficar(...)`. Al ejecutar se puede inspeccionar el código, las tablas leídas, el resultado y enviarlo al Visualizador. La descarga pública de los nueve Excel está depurada para consulta.
+1. Elige la base y delimita **Elección**, **Arena**, **Escala territorial** y búsqueda. Los campos disponibles dependen del conjunto.
+2. En **Consulta de registros**, examina las filas filtradas. Con **Resumen por dimensión**, elige cómo agrupar y qué medida resumir. Con **Cruce de filas y columnas**, selecciona los ejes de la tabla, la medida y su función. Las funciones incluyen suma, promedio, mínimo y máximo.
+3. Marca las columnas de exportación y descarga CSV o JSON. La tabla muestra una vista previa. Los archivos contienen la selección producida por la operación. En el cruce se conserva hasta un máximo de 80 categorías de columna, ordenadas por nombre, y una combinación sin observación queda vacía.
+
+Por ejemplo, para comparar escrutinios elige **Participación y escrutinio territorial**, **Diputaciones** y **Provincia**. Usa **Consulta de registros** si vas a recalcular tasas con sus numeradores y denominadores. Sumar filas nacionales, provinciales y cantonales mezclaría niveles de agregación.
+
+#### Consultar el catálogo y reproducir una extracción
+
+En el catálogo, filtra por familia o texto, elige una tabla y abre su diccionario. Las hojas documentales conservan la referencia `fila_excel`; las matrices anuales preservan la posición original de sus columnas. `catalogo_atlas` lista procedencia, hoja, notas y cantidad de filas. `columnas_atlas` relaciona el nombre consultable con su encabezado de origen. Usa `metricas`, `votos` y `escanos` para las tablas derivadas, y `pres_resultados` o `leg_resultados` para las hojas normalizadas de resultados.
+
+La consola SQL corre SQLite en el navegador. Admite `SELECT`, `WITH` y `EXPLAIN`. Su CSV reproduce la salida de consola, limitada a 1 000 filas y 100 columnas. Esta consulta obtiene la serie nacional de abstencionismo de primera ronda:
+
+```sql
+SELECT anio, abstencion_pct
+FROM metricas
+WHERE provincia = 'Nacional'
+  AND arena = 'Presidencial'
+  AND ronda = 1
+ORDER BY anio;
+```
+
+**Python** carga pandas mediante Pyodide en el primer uso. Usa `tabla(nombre, limite=None)` para leer una tabla, `columnas(nombre)` para ver su esquema, `sql(consulta, parametros=None)` para devolver un DataFrame o `%%sql` al inicio de una celda para enviar la consulta a SQLite. `graficar(df, x, y, tipo, titulo)` admite línea, barras y puntos. **Reiniciar sesión** restablece el entorno del lenguaje activo.
+
+**Construir una tabla con Python** genera código editable. Puedes seleccionar campos de un conjunto, unir tablas por claves comunes o apilar tablas con las mismas columnas. La unión conserva coincidencias, descarta claves incompletas y detiene una combinación que multiplicaría una clave presente varias veces en ambos lados. El apilado agrega `tabla_origen_atlas`. Para descargar el DataFrame completo dentro de los límites de la herramienta, usa `descargar_csv(df, "consulta.csv")`.
+
+La consola presenta el código ejecutado y las tablas identificadas. **Graficar en el visualizador** transfiere el resultado a la sección 21. El ZIP de los nueve Excel de consulta pública se descarga desde el centro de datos del Atlas en Pages.
 
 <details>
 <summary>Capturas · 3</summary>
@@ -645,7 +669,7 @@ Cruzar los conjuntos integrados y explorar relaciones estadísticas con observac
 
 **Interacción y lectura:** Universo, arena, nivel territorial, tarea, variables X/Y, color de puntos y variables múltiples según método. Se requieren casos completos y variación suficiente. Los resultados son exploratorios: correlación, regresión, componentes y grupos no establecen causalidad ni parentesco.
 
-**Resultados del Explorador.** Configura ejes y tipo de gráfica sobre el resultado recibido de la consola, revisa el código, exporta PNG y vuelve a la consulta original.
+**Resultados del Explorador.** Esta vista recibe una tabla o una gráfica producida en consola. El eje X se elige entre las columnas recibidas y el eje Y entre las numéricas. Puedes cambiar entre barras, línea y dispersión, guardar PNG y volver a la consulta original. Esta gráfica representa la salida transferida. Para calcular indicadores sobre otro universo, usa **Exploración y contraste de datos**, que tiene sus propios filtros y métodos.
 
 <details>
 <summary>Capturas · 3</summary>
@@ -757,7 +781,3 @@ Las visualizaciones que lo admiten ofrecen PNG, SVG o CSV. Las tablas y la conso
 Consulta [LICENSE](LICENSE), [NOTICE.md](NOTICE.md) y [CITATION.cff](CITATION.cff). Las bases y recursos de terceros conservan su procedencia y condiciones. Cita las fuentes primarias junto con el software cuando se utilicen resultados electorales.
 
 Garbanzo Fallas, J. I. (2026). *Atlas Electoral de Costa Rica: 1953–2026* (Versión 1.0.0) [Software]. GitHub. https://github.com/juaniflls/atlas-electoral-costa-rica
-
-## Catálogo visual
-
-Consulta el [inventario de títulos, paneles y tablas](docs/CATALOGO_VISUAL.md) contrastado con las 22 secciones del Atlas.
