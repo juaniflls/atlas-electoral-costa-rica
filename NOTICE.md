@@ -1,6 +1,6 @@
-# Autoría, licenciamiento y procedencia · V38
+# Autoría, licenciamiento y procedencia · Edición pública
 
-La distribución actual de la versión 38 se presenta bajo la **Licencia propietaria de evaluación y reserva de derechos**, descrita en [LICENSE](LICENSE). La consulta y evaluación autorizadas no implican autorización general de integración productiva, modificación, redistribución o explotación comercial del material sujeto a reserva.
+La edición pública del Atlas se presenta bajo la **Licencia propietaria de evaluación y reserva de derechos**, descrita en [LICENSE](LICENSE). La consulta y evaluación autorizadas no implican autorización general de integración productiva, modificación, redistribución o explotación comercial del material sujeto a reserva.
 
 ## Autoría y acuerdos
 

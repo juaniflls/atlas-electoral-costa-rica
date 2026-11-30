@@ -37,6 +37,14 @@ La copia de descarga de Pages está en `publicacion/Atlas_Bases_Electorales_Publ
 
 ## Regeneración local
 
+La descarga pública de GitHub Pages y el ZIP del repositorio contienen los nueve libros de consulta. La base íntegra de candidaturas legislativas se custodia por separado. Para reproducir la conciliación nominal que usa identificadores, instale esa fuente desde la custodia autorizada. Para inspeccionar o ensayar el flujo con la copia de consulta, extraiga solo el libro faltante, sin reemplazar otras fuentes:
+
+```bash
+unzip -n publicacion/Atlas_Bases_Electorales_Publicas.zip   Base_Final_Candidaturas_Diputaciones_1953-2026.xlsx
+```
+
+El archivo de fuentes originales se puede generar y usar en la máquina de trabajo. Sus rutas conocidas se ignoran en Git. Verifique los resultados nominales cuando cambie el alcance de las fuentes.
+
 1. En la raíz del proyecto, cree un entorno Python 3.11 o 3.12 e instale `requirements-dev.txt`. Seleccione ese kernel en JupyterLab.
 2. Confirme que los nueve libros y `recursos/` correspondan al corte analítico. Los archivos temporales `~$…` de Office se excluyen de la resolución; los duplicados reales requieren seleccionar una sola fuente válida.
 3. Reinicie el kernel y ejecute todas las celdas en orden. Preste atención a los controles de conciliación, tamaños y catálogos del generador. El mensaje «Atlas listo» corresponde al ensamblado público.
@@ -45,7 +53,6 @@ La copia de descarga de Pages está en `publicacion/Atlas_Bases_Electorales_Publ
 ```bash
 python -m pip install -r requirements-dev.txt
 python -m jupyterlab Atlas_Electoral_Generador.ipynb
-python scripts/preparar_pages.py --preparar-bases
 python scripts/preparar_pages.py --salida _site
 python -m http.server 8000 --directory _site
 ```

@@ -4,23 +4,30 @@
 
 El Atlas reúne 19 elecciones, las siete provincias, nueve bases y 22 secciones. Permite seguir una serie histórica, consultar el escrutinio de una elección, comparar dos vistas y llevar los registros detrás de una gráfica a SQL o Python.
 
-**[Abrir el Atlas en GitHub Pages](https://juaniflls.github.io/atlas-electoral-costa-rica/)** · [Ediciones en GitHub](https://github.com/juaniflls/atlas-electoral-costa-rica/releases) · [Manual técnico](docs/MANUAL_TECNICO.md) · [Cuaderno generador](Atlas_Electoral_Generador.ipynb)
+<p align="center"><img src="assets/branding/atlas-electoral.png" alt="Atlas Electoral y comparación de indicadores en vista dividida" width="100%"></p>
 
-<p align="center"><img src="assets/branding/atlas-electoral.png" alt="Atlas Electoral y comparación de dos secciones en vista dividida" width="100%"></p>
+<p align="center">
+  <a href="https://juaniflls.github.io/atlas-electoral-costa-rica/"><img src="assets/branding/enlaces/atlas.png" alt="Abrir aplicación" width="177"></a>
+  <a href="docs/MANUAL_TECNICO.md"><img src="assets/branding/enlaces/manual.png" alt="Manual técnico" width="177"></a>
+  <a href="Atlas_Electoral_Generador.ipynb"><img src="assets/branding/enlaces/cuaderno.png" alt="Cuaderno generador" width="177"></a>
+  <br>
+  <a href="docs/CATALOGO_VISUAL.md"><img src="assets/branding/enlaces/catalogo.png" alt="Catálogo visual" width="177"></a>
+  <a href="https://www.linkedin.com/in/juan-ignacio-garbanzo-fallas-34ba65219"><img src="assets/branding/enlaces/linkedin.png" alt="LinkedIn" width="177"></a>
+  <a href="https://github.com/juaniflls"><img src="assets/branding/enlaces/github.png" alt="GitHub" width="177"></a>
+</p>
 
-## Empieza por una pregunta
+**19 elecciones · 7 provincias · 9 bases · 22 secciones · 37 capturas**
 
-| Si quieres saber… | Abre… |
+| Módulo | Contenido |
 | --- | --- |
-| ¿Qué pasó en una elección? | [Presidencia y Asamblea](#07--presidencia-y-asamblea) para fórmula electa, hemiciclo y escrutinio territorial. |
-| ¿Cómo cambiaron la participación y la competencia? | [Participación](#02--participación), [Competencia](#03--competencia) y [Presidencia / diputaciones](#04--presidencia--diputaciones). |
-| ¿Cómo compitieron los partidos y las personas? | [Partidos y territorio](#08--partidos-y-territorio), [Candidaturas](#09--candidaturas) y [Personas y trayectorias](#11--personas-y-trayectorias). |
-| ¿Cómo puedo verificar una cifra o extraer datos? | [Explorador de datos](#20--explorador-de-datos) y [Visualizador de datos](#21--visualizador-de-datos). |
-| ¿Cómo comparo consultas lado a lado? | [Guía integrada y vista dividida](#guía-integrada-y-vista-dividida). |
+| **Consulta electoral** | [Panorama](#01--panorama), [Participación](#02--participación), [Competencia](#03--competencia), [Presidencia y Asamblea](#07--presidencia-y-asamblea) y [Mapas provinciales](#18--mapas-provinciales). |
+| **Representación y partidos** | [Presidencia / diputaciones](#04--presidencia--diputaciones), [Padrón y escaños](#05--padrón-y-escaños), [Votos y escaños](#06--votos-y-escaños), [Partidos y territorio](#08--partidos-y-territorio) y [Perfiles de partidos](#17--perfiles-de-partidos). |
+| **Personas y archivo electoral** | [Candidaturas](#09--candidaturas), [Sexo y representación](#10--sexo-y-representación), [Personas y trayectorias](#11--personas-y-trayectorias), [Explorador de personas](#12--explorador-de-personas), [Fórmulas](#13--fórmulas-presidenciales), [Apellidos](#14--apellidos), [Papeletas](#15--diseño-de-papeletas), [Nombres y cancelaciones](#16--nombres-y-cancelaciones) y [Éxito electoral](#19--éxito-electoral). |
+| **Datos reproducibles** | [Explorador de datos](#20--explorador-de-datos), [Visualizador de datos](#21--visualizador-de-datos) y [Metodología y fuentes](#22--metodología-y-fuentes). |
 
-**Índice** · [Cobertura y fuentes](#cobertura-y-fuentes) · [Las 22 secciones y sus capturas](#recorrido-completo) · [Inventario de paneles y tablas](docs/CATALOGO_VISUAL.md) · [Indicadores](#definiciones-y-lectura-responsable) · [Reproducción](#reproducción-local-y-publicación) · [Citación](#licencia-y-cita)
+[Guía integrada y vista dividida](#guía-integrada-y-vista-dividida) · [Recorrido por las 22 secciones](#recorrido-completo) · [Definiciones](#definiciones-y-lectura-responsable) · [Publicación](#reproducción-local-y-publicación) · [Licencia y cita](#licencia-y-cita)
 
-Desarrollado por **Juan Ignacio Garbanzo Fallas** en el marco de la Práctica Profesional de Ciencias Políticas en el IFED–TSE. [LinkedIn](https://www.linkedin.com/in/juan-ignacio-garbanzo-fallas-34ba65219) · [GitHub](https://github.com/juaniflls)
+Desarrollado por **Juan Ignacio Garbanzo Fallas** en el marco de la Práctica Profesional de Ciencias Políticas en el IFED–TSE.
 
 ## Cobertura y fuentes
 
@@ -40,7 +47,7 @@ Las segundas rondas presidenciales son una población específica de consulta. N
 | Partidos políticos | `Base_Final_Partidos_Politicos_1953-2026.xlsx` | Denominaciones y atributos partidarios documentados. |
 | Registros de cancelación | `Base_partidos_cancelados.xlsx` | Denominaciones, fechas e intervalos registrales y coincidencias para revisión. |
 
-Los Excel originales se conservan sin reescritura. El manifiesto de fuentes generado registra el nombre, tamaño y SHA-256 de cada uno. La geometría provincial y las divisas de referencia se conservan en `recursos/`; no constituyen una base adicional de resultados electorales. Los nombres de archivo se resuelven mediante las rutinas de compatibilidad del notebook: no es necesario renombrar las fuentes manualmente para cada módulo histórico.
+Los Excel originales se conservan en su custodia de trabajo. La distribución pública usa la copia de consulta con los campos de identificación personal excluidos. El manifiesto de fuentes generado registra el nombre, tamaño y SHA-256 de cada uno. La geometría provincial y las divisas de referencia se conservan en `recursos/`; no constituyen una base adicional de resultados electorales. Los nombres de archivo se resuelven mediante las rutinas de compatibilidad del notebook: no es necesario renombrar las fuentes manualmente para cada módulo histórico.
 
 ## Cómo se recorre el Atlas
 
@@ -756,7 +763,7 @@ python -m pip install -r requirements-dev.txt
 python -m jupyterlab Atlas_Electoral_Generador.ipynb
 ```
 
-Ejecuta las celdas en orden con los nueve libros y `recursos/`. El cuaderno escribe `index.html` en la raíz y los derivados bajo `salidas/`. Consulta la aplicación por HTTP al comprobar la vista dividida y las descargas. Los datos principales, Plotly y SQL están incorporados. El primer uso de Python en el Explorador carga Pyodide y pandas por internet.
+Ejecuta las celdas en orden con los nueve libros y `recursos/`. La base legislativa de candidaturas para consulta se recupera del [ZIP público](https://juaniflls.github.io/atlas-electoral-costa-rica/salidas/Atlas_Bases_Electorales_Publicas.zip). Para reproducir la conciliación nominal que utiliza identificadores, incorpora el insumo íntegro desde su custodia autorizada. El cuaderno escribe `index.html` en la raíz y los derivados bajo `salidas/`. Consulta la aplicación por HTTP al comprobar la vista dividida y las descargas. Los datos principales, Plotly y SQL están incorporados. El primer uso de Python en el Explorador carga Pyodide y pandas por internet.
 
 | Ruta | Función |
 | --- | --- |

@@ -1,6 +1,5 @@
 
 .ipynb_checkpoints/
-!/Atlas_Electoral_Costa_Rica_1953_2026.html
 .DS_Store
 .venv/
 __pycache__/
@@ -9,3 +8,9 @@ __pycache__/
 ~$*.xlsm
 _site/
 salidas/Atlas_Bases_Electorales_Originales/
+
+# Fuentes de trabajo y archivos regenerados
+/Atlas_Bases_Electorales_Originales.zip
+/salidas/Atlas_Bases_Electorales_Originales.zip
+/Base_Final_Candidaturas_Diputaciones_1953-2026.xlsx
+/Base_Final_Candidaturas_Diputaciones_1953-2026_ENTREGA.xlsx
