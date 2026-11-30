@@ -16,6 +16,8 @@
 
 El orden de celdas es parte de la implementación. Varias capas refieren anclas de HTML/JS de etapas anteriores. Antes de renombrar una función, clase, plantilla o recurso, localice todos sus consumidores en el notebook y en `recursos/`. Los identificadores históricos internos pueden seguir apareciendo en código por compatibilidad.
 
+[Compilación del cuaderno](#contrato-de-compilación-del-cuaderno) · [Explorador, SQL y Python](#explorador-sql-y-python) · [Despliegue y recuperación](#publicación-y-recuperación) · [Control de edición pública](#lista-de-comprobación-para-una-edición-pública)
+
 ### Datos y contratos
 
 - Los libros electorales separan Presidencia y Diputaciones. Presidencia admite segunda ronda y un ámbito exterior cuando está documentado. Nacional, provincia, cantón, distrito y exterior se distinguen por nivel y llave.
@@ -90,3 +92,71 @@ El flujo de [Pages](../.github/workflows/pages.yml) valida la distribución y pu
 | Diferencia de datos entre dos publicaciones | Compare hashes de fuentes, ámbito territorial, variables, rondas, versiones del código y universo del indicador. |
 
 El flujo de mantenimiento utiliza `1.0.0` para esta primera distribución estable. Documente el contrato de tablas y parámetros antes de clasificar un cambio como compatible. Registre protocolos de revisión y aprobación institucional por separado de la autoría y del trabajo técnico.
+
+## Contrato de compilación del cuaderno
+
+Esta referencia usa los nombres de las funciones del cuaderno. Los números de celda de Jupyter pueden cambiar cuando se insertan secciones.
+
+| Paso | Punto de entrada | Qué revisar antes de seguir |
+| --- | --- | --- |
+| 1. Resolver insumos | `resolver_bases_atlas`, variables `PROJECT_DIR`, `DATA_DIR`, `FILES` y `OUTPUT_DIR` | Un libro por rol. Validar la ruta de salida y la procedencia de cada libro. |
+| 2. Resolver identidades | `_identity_inventory`, `_identity_resolve`, `_identity_prepare` | Inventario de variantes, ambigüedades y reglas de persona. Mantener las excepciones separadas de la capa pública. |
+| 3. Construir tablas | `build_dataset(DATA_DIR, OUTPUT_DIR / "datos")` | Conciliación territorial, cobertura por arena, ronda y elección, y controles sobre candidaturas y electos. |
+| 4. Ensamblar interfaz | `build_atlas_interface`, `localize_data_explorer`, `atlas_integrar_consultas` y `patch_party_sections` | La inserción depende de anclas únicas. Corregir los productores o consumidores del ancla cuando se renombra. |
+| 5. Construir consulta local | `build_atlas_console_database` | Nueve libros y CSV de `salidas/datos`. Validar catálogo, encabezados, tipos y exclusiones de campos. |
+| 6. Generar HTML | `render_atlas_publico`, `publish_atlas_publico` y `build_atlas_publico` | Una plantilla y una instancia por bloque de consola, catálogo y datos. Reemplazo del HTML mediante archivo temporal. |
+| 7. Preparar distribución | `scripts/preparar_pages.py` y `.github/workflows/pages.yml` | El HTML producido, el ZIP público y los archivos de la carpeta servida corresponden al mismo corte. |
+
+`recursos/atlas_pipeline.py` contiene las rutinas base para extracción electoral, normalización nominal y métricas. El cuaderno aplica también capas de compatibilidad y transformaciones posteriores. Para identificar qué implementación llega al navegador, siga la llamada final `build_atlas_publico()` hacia atrás. `recursos/atlas_interfaz.js` ayuda a localizar plantillas como `atlasDataWorkbench()`; contraste su contenido con los reemplazos del ensamblado y con el HTML generado.
+
+Para comparar una regeneración con la publicación vigente, conserve hashes de los insumos y revise `manifest_fuentes.json`, `control_integracion_territorial.json`, `territorio_auditoria.json` y `control_publicacion.json` en `salidas/datos/`. Los controles de ejecución no sustituyen una validación de cifras. El HTML puede cambiar por marcas de compilación. Compare también esquemas, conteos, series de control y archivos efectivamente servidos.
+
+### Grano de las tablas y conciliación
+
+| Tabla o familia | Grano que debe declararse | Validación |
+| --- | --- | --- |
+| `votos`, `leg_resultados`, `pres_resultados` | Elección × arena × ronda × territorio/ámbito × partido | Contrastar suma partidaria y válidos en el mismo universo. Separar territorial, exterior y nacional con exterior. |
+| `totales`, `metricas` | Unidad de escrutinio o resumen por elección, arena y ronda, según tabla | Verificar selección del nivel y observar el denominador efectivo. Controlar explícitamente blancos, nulos y emitidos reportados. |
+| `escanos`, `representacion_territorial` | Asignación legislativa por elección y unidad de representación | Comprobar la magnitud histórica y los cambios de asignación. El padrón es el comparador descriptivo. |
+| Candidaturas, fórmulas y electos | Registro de candidatura o resultado confirmado según fuente | Distinguir propietaria, suplente, cargo, persona, fórmula, condición electa y trazabilidad documental. |
+| `territorio_*` y liderazgos | Área o relación territorial especificada por el archivo | Validar continuidad de códigos, empates, niveles y denominadores antes de comparar períodos o arenas. |
+| Papeletas y registros de partido | Documento y período observados por arena/ronda o intervalo de inscripción | Conservar ausencia documental y denominaciones reutilizadas como estados distintos de un cero electoral. |
+
+## Explorador, SQL y Python
+
+### Esquema y empaquetado SQLite
+
+- `atlas_add_workbook()` abre los libros con `openpyxl` en modo de lectura y con valores calculados. Una hoja cuyo nombre es un año se registra como matriz posicional y conserva `fila_excel`. Las otras usan la primera fila no vacía como encabezado.
+- `atlas_table()` normaliza encabezados, resuelve colisiones con sufijos, aplica alias a campos derivados y deja constancia del vínculo en `columnas_atlas`. Valida campos excluidos por identificador. Convierte tipos de CSV y conserva como texto campos de identidad y códigos territoriales reconocidos. Crea un índice por `anio` cuando la tabla supera 10 000 filas y cuenta con esa columna.
+- `catalogo_atlas(tabla, grupo, archivo, hoja, filas, notas)` y `columnas_atlas(tabla, columna, campo, orden)` son los contratos de procedencia. Prefijos de las hojas fuente: `leg`, `pres`, `cand_leg`, `cand_pres`, `dip_electas`, `pap_leg`, `pap_pres`, `partidos` y `registro`. Los derivados se nombran por el archivo CSV normalizado.
+- El generador usa SQLite temporal y gzip con `mtime=0`, e incorpora los bytes en `atlas-console-db`. También incorpora `atlas-console-assets` y `atlas-console-catalog`. Si cambia el esquema, pruebe el catálogo, los ejemplos de código y los consumidores de columnas. No basta con que el HTML abra.
+
+### Flujo de ejecución y límites
+
+El runtime solicita el motor al ejecutar. `connect()` abre un canal vía `MessageChannel` hacia el puente del iframe. El puente administra workers por lenguaje. El worker descomprime el payload con `DecompressionStream`. SQL carga sql.js y WASM incorporados con `PRAGMA query_only = ON`. Python carga Pyodide 0.28.3, pandas y sqlite3 desde el CDN indicado en el cuaderno y monta su base inmutable en memoria. Las ejecuciones se correlacionan por identificador. Reiniciar el lenguaje interrumpe ese worker y elimina su contexto.
+
+| Salida o función | Comportamiento que debe probarse |
+| --- | --- |
+| SQL | Prefijos admitidos `SELECT`, `WITH` y `EXPLAIN`. El informe de procedencia examina el plan SQLite para lecturas identificables. |
+| Resultados tabulares de consola | Hasta 1 000 filas y 100 columnas en los bloques SQL y DataFrame. Valide que la salida avise al recortar. El CSV de un bloque trabaja con esas filas. |
+| `tabla()`, `sql()`, `columnas()` | La carga en pandas puede ser mayor que su vista previa. Pruebe consulta parametrizada, tabla inexistente y esquema. |
+| `combinar()` | Unión interna, descarte de claves incompletas, rechazo ante duplicados coincidentes a ambos lados, prefijo de origen para campos unidos y columna de procedencia en un apilado. |
+| `descargar_csv()` de Python | Límite de dos millones de celdas y 16 MiB de CSV. Pruebe el nombre de archivo, el encabezado y la neutralización de texto interpretable como fórmula de hoja de cálculo. |
+| `graficar()` | Usa como máximo los primeros 1 000 pares del DataFrame. En el Visualizador, verifique ejes válidos, filtros de nulos numéricos, cambio de tipo y retorno al resultado original. |
+| Centro de datos | Filtros y exportación usan su selección propia. Compruebe las tres operaciones, las cuatro reducciones y los límites de 120 filas en pantalla y 80 categorías de columnas en el cruce. |
+
+### Cambios en una sección, una descarga o un filtro
+
+1. Localice el identificador de sección y la función que produce el panel. Si hay un parche posterior en el cuaderno, edite su fuente y verifique el marcado generado.
+2. Registre el conjunto de datos, ámbito, filtro, grano, numerador, denominador y tratamiento de ausencias. En tablas y exportaciones use el mismo conjunto efectivo que ve el visitante.
+3. Recompile y pruebe el módulo en su ruta normal, en pestaña adicional y en cada lado de la vista dividida. Cambie año, territorio y ámbito. Compruebe el regreso desde una vista enfocada.
+4. Conserve títulos descriptivos, alt o nombres accesibles, orden de controles, foco de teclado y texto de ayuda. Compruebe que búsqueda e índice conduzcan al panel correcto.
+5. Compare el CSV con series o celdas de la gráfica, y consulte su versión PNG/SVG cuando esté disponible. Pruebe una selección vacía y un resultado con cero observado.
+
+## Lista de comprobación para una edición pública
+
+1. Prepare el directorio estático en limpio y valide su lista de archivos. Revise por separado el contenido que GitHub sirve como código fuente en la etiqueta. Un archivo excluido del artefacto Pages puede seguir en la rama y en sus archivos históricos.
+2. Audite los libros, los ZIP anidados, las salidas derivadas y el SQLite incorporado para verificar que las exclusiones son efectivas. Conserve las fuentes de custodia según su régimen de acceso.
+3. Verifique los encabezados y tipos de las dos tablas ancla de la consola, una consulta por nivel y ronda, una unión y una exportación. Compare los conteos con el CSV correspondiente.
+4. Confirme los enlaces públicos y el estado de Actions. Registre el hash de commit, la etiqueta, el corte de las fuentes, el resultado de la prueba de despliegue y el commit anterior verificado que serviría para restaurar.
+5. Publique la edición con un resumen funcional y un enlace estable a Pages una vez aprobado el contenido de la etiqueta.
