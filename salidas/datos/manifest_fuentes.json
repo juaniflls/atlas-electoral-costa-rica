@@ -2,14 +2,14 @@
   {
     "base": "leg",
     "archivo": "Base_Electoral_Diputaciones_1953-2026.xlsx",
-    "sha256": "ff423c026422dd28eeef21ef212b0c02cb6082fec663a73dfa072301a1e00a77",
-    "bytes": 11349713
+    "sha256": "c767412d92fb6757ba79e827fab3b7253195e49ebff1000d3adc440f6d02ea45",
+    "bytes": 6908170
   },
   {
     "base": "pres",
     "archivo": "Base_Electoral_Presidencial_1953-2026.xlsx",
-    "sha256": "e2a9448829f1d271f7393cb623b2d7228fbd9506b5fcf372dcce9b6e3d22c3a1",
-    "bytes": 10318055
+    "sha256": "b260d3c730b10b17601355fa8c1f3cb97d1b96af2ee912a6415c789f23a6d2e9",
+    "bytes": 7097369
   },
   {
     "base": "cand",
@@ -32,13 +32,19 @@
   {
     "base": "diseno",
     "archivo": "Base_Final_Diseno_Papeletas_Diputaciones_1953-2026.xlsx",
-    "sha256": "632769f1f8d4d65e2c1905ba62534d5556b67a404862b8f2852797045913ff61",
-    "bytes": 31861
+    "sha256": "079cad9b0624b5c5cb8a82004a2ee90bf4a64fbeb7849971aa7b2d925067a1dc",
+    "bytes": 24694
   },
   {
     "base": "cancelados",
     "archivo": "Base_partidos_cancelados.xlsx",
-    "sha256": "c5a51115166fd55b4ce3f63b6bfd81dec636fed08440667ab547af36c6ec4c24",
-    "bytes": 65633
+    "sha256": "52e05a52fbb2843bb814bf6c62e007b2852620248d91f141fb6c322ca142ddbc",
+    "bytes": 63238
+  },
+  {
+    "base": "diseno_presidencial",
+    "archivo": "Base_Final_Diseno_Papeletas_Presidenciales_1953-2026.xlsx",
+    "sha256": "c932d07a4af6e05677cbe148d3e1e424bd8bf0001bce75aa2c5079043732ed97",
+    "bytes": 16354
   }
 ]

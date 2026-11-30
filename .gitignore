@@ -1,3 +1,11 @@
 
 .ipynb_checkpoints/
 !/Atlas_Electoral_Costa_Rica_1953_2026.html
+.DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+~$*.xlsx
+~$*.xlsm
+_site/
+salidas/Atlas_Bases_Electorales_Originales/

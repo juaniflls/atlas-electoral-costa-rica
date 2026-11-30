@@ -17,3 +17,7 @@ assets/** linguist-documentation=true
 *.geojson linguist-documentation=true
 *.csv linguist-documentation=true
 Atlas_Electoral_Costa_Rica_1953_2026.html filter=lfs diff=lfs merge=lfs -text
+
+# La página actual y los derivados públicos se rastrean como archivos normales.
+/index.html -filter -diff -merge -text
+/publicacion/*.zip -filter -diff -merge -text

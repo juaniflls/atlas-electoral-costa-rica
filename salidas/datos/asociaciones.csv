@@ -1,91 +1,91 @@
 ﻿ambito,variable_x,variable_y,observaciones,pearson,spearman,interpretacion
-Nacional,abstencion_pct,invalidos_pct,19,-0.0598947901,-0.3842105263,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Nacional,abstencion_pct,nep,19,0.7022810181,0.6596491228,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Nacional,abstencion_pct,concentracion_2,19,-0.7862669922,-0.798245614,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Nacional,abstencion_pct,margen,19,0.1589492175,0.1,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Nacional,abstencion_pct,gallagher,19,0.551143533,0.449122807,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Nacional,abstencion_pct,mujeres_electas_pct,19,0.6780967807,0.4133699525,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Nacional,abstencion_pct,mujeres_candidatas_pct,19,0.6299771134,0.3842105263,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Nacional,abstencion_pct,divergencia_arenas,19,0.7438958258,0.7561403509,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Nacional,abstencion_pct,volatilidad_nominal,18,0.2659133839,0.3292053664,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Nacional,invalidos_pct,nep,19,-0.4746152807,-0.7298245614,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Nacional,invalidos_pct,concentracion_2,19,0.416621918,0.6456140351,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Nacional,invalidos_pct,margen,19,0.5115365846,0.3140350877,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Nacional,invalidos_pct,gallagher,19,-0.5180380326,-0.650877193,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Nacional,invalidos_pct,mujeres_electas_pct,19,-0.6574443782,-0.9173294904,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Nacional,invalidos_pct,mujeres_candidatas_pct,19,-0.7073582206,-0.8649122807,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Nacional,invalidos_pct,divergencia_arenas,19,0.0648719859,-0.4245614035,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Nacional,invalidos_pct,volatilidad_nominal,18,0.208336968,-0.0794633643,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Nacional,nep,concentracion_2,19,-0.9571729115,-0.9561403509,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Nacional,nep,margen,19,-0.3353048651,-0.2771929825,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Nacional,nep,gallagher,19,0.7378710001,0.7421052632,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Nacional,nep,mujeres_electas_pct,19,0.7659216494,0.6939338139,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Nacional,nep,mujeres_candidatas_pct,19,0.7504162702,0.7298245614,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Nacional,nep,divergencia_arenas,19,0.4359823219,0.6859649123,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Nacional,nep,volatilidad_nominal,18,0.1813427217,0.2301341589,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Nacional,concentracion_2,margen,19,0.2150282292,0.1596491228,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Nacional,concentracion_2,gallagher,19,-0.7048002015,-0.6596491228,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Nacional,concentracion_2,mujeres_electas_pct,19,-0.7747322753,-0.6042237391,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Nacional,concentracion_2,mujeres_candidatas_pct,19,-0.7737264734,-0.6649122807,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Nacional,concentracion_2,divergencia_arenas,19,-0.6076767865,-0.7368421053,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Nacional,concentracion_2,volatilidad_nominal,18,-0.1780545105,-0.2693498452,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Nacional,margen,gallagher,19,-0.1913093145,-0.2105263158,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Nacional,margen,mujeres_electas_pct,19,-0.2238682755,-0.3227803672,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Nacional,margen,mujeres_candidatas_pct,19,-0.3536446659,-0.4315789474,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Nacional,margen,divergencia_arenas,19,0.0479574873,-0.0754385965,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Nacional,margen,volatilidad_nominal,18,0.0506439431,0.0939112487,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Nacional,gallagher,mujeres_electas_pct,19,0.7970948849,0.7352708092,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Nacional,gallagher,mujeres_candidatas_pct,19,0.6956927512,0.6280701754,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Nacional,gallagher,divergencia_arenas,19,0.3077335251,0.5333333333,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Nacional,gallagher,volatilidad_nominal,18,0.1934942815,0.2363261094,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Nacional,abstencion_pct,invalidos_pct,19,-0.0753016882,-0.3824561404,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Nacional,abstencion_pct,nep,19,0.7055406132,0.6596491228,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Nacional,abstencion_pct,concentracion_2,19,-0.789204403,-0.798245614,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Nacional,abstencion_pct,margen,19,0.1528747316,0.1,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Nacional,abstencion_pct,gallagher,19,0.5536745191,0.449122807,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Nacional,abstencion_pct,mujeres_electas_pct,19,0.6806716893,0.4133699525,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Nacional,abstencion_pct,mujeres_candidatas_pct,19,0.6334562095,0.3842105263,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Nacional,abstencion_pct,divergencia_arenas,19,0.7452660508,0.7561403509,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Nacional,abstencion_pct,volatilidad_nominal,18,0.2650864147,0.3292053664,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Nacional,invalidos_pct,nep,19,-0.4940934386,-0.7298245614,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Nacional,invalidos_pct,concentracion_2,19,0.4339231459,0.650877193,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Nacional,invalidos_pct,margen,19,0.5184295369,0.3315789474,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Nacional,invalidos_pct,gallagher,19,-0.5366280444,-0.6631578947,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Nacional,invalidos_pct,mujeres_electas_pct,19,-0.667303571,-0.9226065536,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Nacional,invalidos_pct,mujeres_candidatas_pct,19,-0.7134907813,-0.8614035088,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Nacional,invalidos_pct,divergencia_arenas,19,0.0605076843,-0.4280701754,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Nacional,invalidos_pct,volatilidad_nominal,18,0.2030314138,-0.0794633643,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Nacional,nep,concentracion_2,19,-0.957205412,-0.9561403509,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Nacional,nep,margen,19,-0.3351291048,-0.2771929825,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Nacional,nep,gallagher,19,0.7373733271,0.7421052632,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Nacional,nep,mujeres_electas_pct,19,0.7660282794,0.6939338139,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Nacional,nep,mujeres_candidatas_pct,19,0.7506509363,0.7298245614,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Nacional,nep,divergencia_arenas,19,0.435447292,0.6859649123,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Nacional,nep,volatilidad_nominal,18,0.1808618552,0.2301341589,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Nacional,concentracion_2,margen,19,0.2149334994,0.1596491228,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Nacional,concentracion_2,gallagher,19,-0.7045303038,-0.6596491228,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Nacional,concentracion_2,mujeres_electas_pct,19,-0.7747392765,-0.6042237391,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Nacional,concentracion_2,mujeres_candidatas_pct,19,-0.7737670658,-0.6649122807,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Nacional,concentracion_2,divergencia_arenas,19,-0.6070787286,-0.7368421053,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Nacional,concentracion_2,volatilidad_nominal,18,-0.1776010411,-0.2693498452,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Nacional,margen,gallagher,19,-0.1910134238,-0.2105263158,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Nacional,margen,mujeres_electas_pct,19,-0.2238503412,-0.3227803672,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Nacional,margen,mujeres_candidatas_pct,19,-0.3536332746,-0.4315789474,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Nacional,margen,divergencia_arenas,19,0.0484492269,-0.0754385965,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Nacional,margen,volatilidad_nominal,18,0.0508916603,0.0939112487,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Nacional,gallagher,mujeres_electas_pct,19,0.7972044528,0.7352708092,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Nacional,gallagher,mujeres_candidatas_pct,19,0.6958385485,0.6280701754,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Nacional,gallagher,divergencia_arenas,19,0.3065984702,0.5333333333,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Nacional,gallagher,volatilidad_nominal,18,0.1931097782,0.2363261094,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
 Nacional,mujeres_electas_pct,mujeres_candidatas_pct,19,0.9363688166,0.8830285795,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Nacional,mujeres_electas_pct,divergencia_arenas,19,0.4510684681,0.5109956222,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Nacional,mujeres_electas_pct,volatilidad_nominal,18,0.2121919001,0.242237193,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Nacional,mujeres_candidatas_pct,divergencia_arenas,19,0.500464861,0.6105263158,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Nacional,mujeres_candidatas_pct,volatilidad_nominal,18,0.0505741682,0.0773993808,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Nacional,divergencia_arenas,volatilidad_nominal,18,0.1193011702,0.1475748194,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Siete provincias,abstencion_pct,invalidos_pct,133,0.0644106613,-0.0720916946,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Siete provincias,abstencion_pct,nep,133,0.5604647378,0.563175238,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Siete provincias,abstencion_pct,concentracion_2,133,-0.6151844906,-0.6231776864,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Siete provincias,abstencion_pct,margen,133,0.1711466103,0.1781761051,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Siete provincias,abstencion_pct,gallagher,133,0.4376093038,0.386447802,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Siete provincias,abstencion_pct,mujeres_electas_pct,133,0.3764968416,0.3804368596,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Siete provincias,abstencion_pct,mujeres_candidatas_pct,133,0.4725803501,0.401857029,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Siete provincias,abstencion_pct,divergencia_arenas,133,0.5493054563,0.5753052917,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Siete provincias,abstencion_pct,volatilidad_nominal,126,0.2530795798,0.2825376828,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Siete provincias,invalidos_pct,nep,133,-0.4411829628,-0.5183736138,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Siete provincias,invalidos_pct,concentracion_2,133,0.4294163596,0.4869568766,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Siete provincias,invalidos_pct,margen,133,0.2811005727,0.2337305271,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Siete provincias,invalidos_pct,gallagher,133,-0.040430832,-0.0242907132,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Siete provincias,invalidos_pct,mujeres_electas_pct,133,-0.6028870081,-0.6712130821,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Siete provincias,invalidos_pct,mujeres_candidatas_pct,133,-0.6759873266,-0.7164543159,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Siete provincias,invalidos_pct,divergencia_arenas,133,-0.0136380916,-0.1561961212,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Siete provincias,invalidos_pct,volatilidad_nominal,126,0.1322705364,-0.0491308586,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Siete provincias,nep,concentracion_2,133,-0.94545783,-0.9785964232,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Siete provincias,nep,margen,133,-0.2722371922,-0.1827312515,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Siete provincias,nep,gallagher,133,0.3654015177,0.3377541547,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Siete provincias,nep,mujeres_electas_pct,133,0.6245250728,0.6094912584,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Siete provincias,nep,mujeres_candidatas_pct,133,0.7096124914,0.7054754241,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Siete provincias,nep,divergencia_arenas,133,0.533183987,0.7224982402,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Siete provincias,nep,volatilidad_nominal,126,0.1937775984,0.2042174728,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Siete provincias,concentracion_2,margen,133,0.146959779,0.0596351802,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Siete provincias,concentracion_2,gallagher,133,-0.3665323225,-0.3316993297,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Siete provincias,concentracion_2,mujeres_electas_pct,133,-0.6281089414,-0.5979961041,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Siete provincias,concentracion_2,mujeres_candidatas_pct,133,-0.7529106911,-0.6734162438,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Siete provincias,concentracion_2,divergencia_arenas,133,-0.6564753446,-0.7568888299,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Siete provincias,concentracion_2,volatilidad_nominal,126,-0.1923009841,-0.2443404574,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Siete provincias,margen,gallagher,133,-0.0249090083,-0.0374766632,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Siete provincias,margen,mujeres_electas_pct,133,-0.1011312239,-0.1213728484,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Siete provincias,margen,mujeres_candidatas_pct,133,-0.1909746304,-0.2507697242,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Siete provincias,margen,divergencia_arenas,133,-0.0186439045,0.0123238898,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Siete provincias,margen,volatilidad_nominal,126,0.060587786,0.0061102362,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Siete provincias,gallagher,mujeres_electas_pct,133,0.2133192429,0.1788956244,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Siete provincias,gallagher,mujeres_candidatas_pct,133,0.2348781434,0.2029130818,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Siete provincias,gallagher,divergencia_arenas,133,0.3666250652,0.3450434091,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Siete provincias,gallagher,volatilidad_nominal,126,0.1056537633,0.088263967,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Nacional,mujeres_electas_pct,divergencia_arenas,19,0.4501976681,0.5109956222,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Nacional,mujeres_electas_pct,volatilidad_nominal,18,0.2118434204,0.242237193,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Nacional,mujeres_candidatas_pct,divergencia_arenas,19,0.499953302,0.6105263158,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Nacional,mujeres_candidatas_pct,volatilidad_nominal,18,0.050301122,0.0773993808,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Nacional,divergencia_arenas,volatilidad_nominal,18,0.1191456732,0.1475748194,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Siete provincias,abstencion_pct,invalidos_pct,133,0.055789653,-0.0849205782,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Siete provincias,abstencion_pct,nep,133,0.5631820201,0.5700411136,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Siete provincias,abstencion_pct,concentracion_2,133,-0.6181490249,-0.6283143408,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Siete provincias,abstencion_pct,margen,133,0.1668378364,0.171641791,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Siete provincias,abstencion_pct,gallagher,133,0.439372651,0.3907530019,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Siete provincias,abstencion_pct,mujeres_electas_pct,133,0.3779413816,0.3845418988,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Siete provincias,abstencion_pct,mujeres_candidatas_pct,133,0.4752826429,0.4067597776,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Siete provincias,abstencion_pct,divergencia_arenas,133,0.5516138403,0.5789473684,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Siete provincias,abstencion_pct,volatilidad_nominal,126,0.2525778204,0.2811578553,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Siete provincias,invalidos_pct,nep,133,-0.4526376087,-0.5290141908,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Siete provincias,invalidos_pct,concentracion_2,133,0.4397482569,0.4994950062,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Siete provincias,invalidos_pct,margen,133,0.2850205219,0.2419226492,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Siete provincias,invalidos_pct,gallagher,133,-0.0428523663,-0.0250456535,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Siete provincias,invalidos_pct,mujeres_electas_pct,133,-0.6087085679,-0.6799036486,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Siete provincias,invalidos_pct,mujeres_candidatas_pct,133,-0.6791521386,-0.718048602,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Siete provincias,invalidos_pct,divergencia_arenas,133,-0.0153602113,-0.1594658288,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Siete provincias,invalidos_pct,volatilidad_nominal,126,0.129967952,-0.054224222,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Siete provincias,nep,concentracion_2,133,-0.9453713415,-0.9786015242,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Siete provincias,nep,margen,133,-0.2720379576,-0.1825986268,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Siete provincias,nep,gallagher,133,0.3646868621,0.3377388519,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Siete provincias,nep,mujeres_electas_pct,133,0.6243067556,0.609420752,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Siete provincias,nep,mujeres_candidatas_pct,133,0.7098185548,0.7054346104,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Siete provincias,nep,divergencia_arenas,133,0.5322618965,0.7219779435,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Siete provincias,nep,volatilidad_nominal,126,0.1930414756,0.2042354706,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Siete provincias,concentracion_2,margen,133,0.1468112707,0.0590638741,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Siete provincias,concentracion_2,gallagher,133,-0.3661620045,-0.3312963549,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Siete provincias,concentracion_2,mujeres_electas_pct,133,-0.6280488562,-0.5978942615,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Siete provincias,concentracion_2,mujeres_candidatas_pct,133,-0.7529832388,-0.6734392016,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Siete provincias,concentracion_2,divergencia_arenas,133,-0.6551663214,-0.7560522745,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Siete provincias,concentracion_2,volatilidad_nominal,126,-0.1915686315,-0.2446464192,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Siete provincias,margen,gallagher,133,-0.0247285465,-0.0373848461,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Siete provincias,margen,mujeres_electas_pct,133,-0.1010789824,-0.1212370583,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Siete provincias,margen,mujeres_candidatas_pct,133,-0.1909441305,-0.2509993014,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Siete provincias,margen,divergencia_arenas,133,-0.0180274823,0.0132114547,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Siete provincias,margen,volatilidad_nominal,126,0.0608436101,0.006176228,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Siete provincias,gallagher,mujeres_electas_pct,133,0.2131062001,0.1783916343,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Siete provincias,gallagher,mujeres_candidatas_pct,133,0.2347520477,0.2027523778,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Siete provincias,gallagher,divergencia_arenas,133,0.3655861335,0.3438701911,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Siete provincias,gallagher,volatilidad_nominal,126,0.1051238822,0.0881319835,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
 Siete provincias,mujeres_electas_pct,mujeres_candidatas_pct,133,0.8095209586,0.7909827809,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Siete provincias,mujeres_electas_pct,divergencia_arenas,133,0.3495390268,0.4171550253,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Siete provincias,mujeres_electas_pct,volatilidad_nominal,126,0.2229381136,0.2374112027,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Siete provincias,mujeres_candidatas_pct,divergencia_arenas,133,0.4458732505,0.4821095648,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Siete provincias,mujeres_candidatas_pct,volatilidad_nominal,126,0.1035040698,0.1147788839,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
-Siete provincias,divergencia_arenas,volatilidad_nominal,126,0.1746274101,0.1854278215,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Siete provincias,mujeres_electas_pct,divergencia_arenas,133,0.3483117838,0.4161757697,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Siete provincias,mujeres_electas_pct,volatilidad_nominal,126,0.2223953584,0.2374112027,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Siete provincias,mujeres_candidatas_pct,divergencia_arenas,133,0.4450444002,0.4816300035,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Siete provincias,mujeres_candidatas_pct,volatilidad_nominal,126,0.1030813637,0.1147788839,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia
+Siete provincias,divergencia_arenas,volatilidad_nominal,126,0.1744139175,0.1851698538,Exploratoria; dependencia temporal y territorial; sin inferencia causal ni selección por significancia

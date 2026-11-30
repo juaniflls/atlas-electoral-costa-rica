@@ -1,0 +1,48 @@
+name: Publicar Atlas en GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - publicacion/Atlas_Bases_Electorales_Publicas.zip
+      - scripts/preparar_pages.py
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: atlas-pages
+  cancel-in-progress: false
+
+jobs:
+  preparar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Instalar lector de Excel
+        run: python -m pip install 'openpyxl>=3.1,<4'
+      - name: Validar y preparar archivos públicos
+        run: python scripts/preparar_pages.py --salida _site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+  publicar:
+    if: github.ref == 'refs/heads/main'
+    needs: preparar
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

@@ -5,9 +5,8 @@ type: software
 authors:
   - family-names: "Garbanzo Fallas"
     given-names: "Juan Ignacio"
-version: "38.0"
-date-released: 2026-11-13
-url: "https://github.com/juaniflls/atlas-electoral-costa-rica"
+version: "1.0.0"
+url: "https://juaniflls.github.io/atlas-electoral-costa-rica/"
 repository-code: "https://github.com/juaniflls/atlas-electoral-costa-rica"
 license-url: "https://github.com/juaniflls/atlas-electoral-costa-rica/blob/main/LICENSE"
 abstract: >-

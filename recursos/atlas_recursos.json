@@ -1,6 +1,6 @@
 {
   "version": "38",
-  "bundle_sha256": "c167dc0d344e0bcdd1d2ed9148ba8ca0e3c3703c86b05886fdced61323f86e99",
+  "bundle_sha256": "ce68a16ad520efc069ff901a711969bb4ae452b3ee9e5af37a88a99892f6c22d",
   "archivos_incorporados": [],
   "archivos_preexistentes_respetados": [
     "recursos/atlas_enhancements.py",
@@ -79,6 +79,24 @@
     "recursos/juan_ignacio_headshot_cropped.jpg",
     "recursos/manifest_fuentes.json",
     "recursos/verificar_notebook.py",
-    "salidas/datos/modelo_arena_cobertura.json"
+    "salidas/datos/modelo_arena_cobertura.json",
+    "construir_interfaz.py",
+    "conciliar_resultados.py",
+    "completar_interfaz.py",
+    "publicar_aplicacion.py",
+    "recursos/atlas_integracion_territorial.js",
+    "recursos/atlas_integracion_territorial.css",
+    "recursos/atlas_interfaz_base.css",
+    "recursos/diseno.txt",
+    "recursos/resultados.txt",
+    "recursos/liderazgos.txt",
+    "recursos/presentacion.txt",
+    "recursos/analisis.txt",
+    "recursos/personas.txt",
+    "recursos/participacion.txt",
+    "recursos/atlas_fastxlsx.py",
+    "recursos/atlas_datos_territoriales.py",
+    "recursos/atlas_integracion.py",
+    "recursos/atlas_explorador_territorial.js"
   ]
 }

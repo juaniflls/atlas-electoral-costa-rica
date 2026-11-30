@@ -1,47 +1,24 @@
-<p align="center"><img src="assets/branding/atlas-electoral-v38.png" alt="Atlas Electoral de Costa Rica: 1953–2026, votos, personas, partidos y territorios" width="100%"></p>
+<p align="center"><img src="assets/branding/atlas-electoral.png" alt="Portada del Atlas y comparación de dos secciones en vista dividida" width="100%"></p>
 
 # Atlas Electoral de Costa Rica · 1953–2026
 
-**Un laboratorio de historia electoral y ciencia de datos: de los resultados agregados a los cantones, distritos y trayectorias de las personas.**
+**19 elecciones · 7 provincias · 9 bases · 22 secciones temáticas**
 
-[![Python](https://img.shields.io/badge/Python-pipeline%20anal%C3%ADtico-3776AB?logo=python&logoColor=white)](Atlas_Electoral_V38_Publico.ipynb)
-[![Jupyter](https://img.shields.io/badge/Jupyter-notebook%20reproducible-F37626?logo=jupyter&logoColor=white)](Atlas_Electoral_V38_Publico.ipynb)
-[![Versión](https://img.shields.io/badge/Edici%C3%B3n%20p%C3%BAblica-38-087F8C)](#recorrido-completo)
-[![Licencia](https://img.shields.io/badge/Licencia-Evaluaci%C3%B3n%20y%20reserva-8A4C6B)](LICENSE)
-[![Cobertura](https://img.shields.io/badge/1953%E2%80%932026-19%20elecciones-254B62)](#cobertura-y-fuentes)
+El Atlas integra resultados de Presidencia y Diputaciones, participación y escrutinio, candidaturas, representación, identidades partidarias y territorios en una aplicación interactiva. Se desarrolló en el marco de la Práctica Profesional de Ciencias Políticas en el Instituto de Formación y Estudios en Democracia del Tribunal Supremo de Elecciones (IFED–TSE).
 
-**Autor:** [Juan Ignacio Garbanzo Fallas](https://github.com/juaniflls) · Ciencia Política, Economía y Ciencia de Datos.  
-**Contexto:** Práctica Profesional en el Instituto de Formación y Estudios en Democracia del Tribunal Supremo de Elecciones de Costa Rica (IFED–TSE). La autoría del software y su contexto académico no sustituyen la atribución de las fuentes institucionales ni convierten esta distribución en un pronunciamiento oficial del TSE.
+**Juan Ignacio Garbanzo Fallas** · [LinkedIn](https://www.linkedin.com/in/juan-ignacio-garbanzo-fallas-34ba65219) · [GitHub](https://github.com/juaniflls)
 
-La aplicación integra ocho bases documentales y conecta resultados presidenciales y legislativos, participación, competencia, representación, candidaturas, partidos, papeletas y recorridos nominales. Su núcleo es un notebook de Python que integra las fuentes, calcula indicadores, valida resultados y produce una aplicación HTML con datos y visualizaciones incorporados. El público puede consultar el archivo generado sin ejecutar Python.
-
-**22 secciones temáticas**, además de una presentación inicial, permiten pasar de una pregunta nacional a su contexto territorial o nominal. El producto combina series, matrices históricas, cartografía provincial, composiciones, flujos, perfiles, búsquedas y un laboratorio estadístico. Esta documentación describe familias de vistas y sus variantes; no suma los filtros como si fueran figuras independientes ni cuenta capas antiguas como nuevas funciones.
-
-## Empezar en dos minutos
-
-| Quiero… | Ruta |
-|---|---|
-| Usar la aplicación ya generada | En el paquete completo, abrir `Atlas_Electoral_Costa_Rica_1953_2026.html` desde la raíz. |
-| Obtener la aplicación desde un clon de GitHub | Ejecutar `python scripts/restaurar_aplicacion.py`; después abrir el HTML de la raíz. El archivo comprimido se encuentra en `dist/`. |
-| Actualizar datos y reconstruir | Instalar `requirements-dev.txt`, abrir [el notebook público](Atlas_Electoral_V38_Publico.ipynb) y ejecutar todas las celdas en orden. |
-| Revisar las ocho fuentes | Consultar [Cobertura y fuentes](#cobertura-y-fuentes) y sus [sumas SHA-256](docs/fuentes-v38.json). |
-| Entender una gráfica concreta | Ir al [recorrido de las 22 secciones](#recorrido-completo). |
-| Revisar integridad del paquete | Ejecutar `python scripts/verificar_proyecto.py`. |
-
-El HTML tiene sus datos y Plotly incorporados. La consulta principal funciona localmente; algunas descargas auxiliares enlazan archivos de `salidas/`, que deben acompañar al HTML para conservar también esas descargas. El notebook requiere sus dependencias de Python; no debe confundirse la autonomía del visor con la de su entorno de construcción.
+| Ruta | Acceso |
+|:--|:--|
+| Aplicación en GitHub Pages | [Abrir el Atlas](https://juaniflls.github.io/atlas-electoral-costa-rica/) |
+| Aplicación local | `index.html`, generado desde el cuaderno |
+| Generador reproducible | [Atlas_Electoral_Generador.ipynb](Atlas_Electoral_Generador.ipynb) |
+| Mantenimiento y despliegue | [Manual técnico](docs/MANUAL_TECNICO.md) |
+| Edición del software | 1.0.0 |
 
 ## Contenido
 
-- [Cobertura y fuentes](#cobertura-y-fuentes)
-- [Cómo se recorre el Atlas](#cómo-se-recorre-el-atlas)
-- [Recorrido completo](#recorrido-completo)
-- [Definiciones y lectura responsable](#definiciones-y-lectura-responsable)
-- [Instalación y reproducción](#instalación-y-reproducción)
-- [Estructura del proyecto](#estructura-del-proyecto)
-- [Descargas y exportaciones](#descargas-y-exportaciones)
-- [Mantenimiento de esta distribución](#mantenimiento-de-esta-distribución)
-- [Capturas y portada](#capturas-y-portada)
-- [Licencia y cita](#licencia-y-cita)
+[Fuentes](#cobertura-y-fuentes) · [Controles y guía](#cómo-se-recorre-el-atlas) · [Todas las secciones y capturas](#recorrido-completo) · [Método](#definiciones-y-lectura-responsable) · [Reproducción](#reproducción-local-y-publicación) · [Citación](#licencia-y-cita)
 
 ## Cobertura y fuentes
 
@@ -56,11 +33,12 @@ Las segundas rondas presidenciales son una población específica de consulta. N
 | Candidaturas legislativas | [Base_Final_Candidaturas_Diputaciones_1953-2026.xlsx](Base_Final_Candidaturas_Diputaciones_1953-2026.xlsx) | Personas, cargos, condición de candidatura, partido, provincia, posición y resultado registrado. |
 | Fórmulas presidenciales | [Base_Final_Candidaturas_Presidenciales_1953-2026.xlsx](Base_Final_Candidaturas_Presidenciales_1953-2026.xlsx) | Presidencia, vicepresidencias y fórmulas documentadas. |
 | Diputaciones electas | [Base_Final_Diputaciones_Electas_1953-2026.xlsx](Base_Final_Diputaciones_Electas_1953-2026.xlsx) | Cámara electa y verificación de resultados nominales. |
-| Diseño de papeletas | [Base_Final_Diseno_Papeletas_Diputaciones_1953-2026.xlsx](Base_Final_Diseno_Papeletas_Diputaciones_1953-2026.xlsx) | Características documentales de las papeletas legislativas. |
+| Diseño de papeletas legislativas | [Base_Final_Diseno_Papeletas_Diputaciones_1953-2026.xlsx](Base_Final_Diseno_Papeletas_Diputaciones_1953-2026.xlsx) | Características documentales de las papeletas legislativas. |
+| Diseño de papeletas presidenciales | [Libro fuente](Base_Final_Diseno_Papeletas_Presidenciales_1953-2026.xlsx) | Familias, características y segunda ronda cuando corresponde. |
 | Partidos políticos | [Base_Final_Partidos_Politicos_1953-2026.xlsx](Base_Final_Partidos_Politicos_1953-2026.xlsx) | Denominaciones y atributos partidarios documentados. |
 | Registros de cancelación | [Base_partidos_cancelados.xlsx](Base_partidos_cancelados.xlsx) | Denominaciones, fechas e intervalos registrales y coincidencias para revisión. |
 
-Los Excel originales se conservan sin reescritura. El [manifiesto de esta entrega](docs/fuentes-v38.json) registra el nombre, tamaño y SHA-256 de cada uno. La geometría provincial y las divisas de referencia se conservan en `recursos/`; no constituyen una base adicional de resultados electorales. Los nombres de archivo se resuelven mediante las rutinas de compatibilidad del notebook: no es necesario renombrar las fuentes manualmente para cada módulo histórico.
+Los Excel originales se conservan sin reescritura. El manifiesto de fuentes generado registra el nombre, tamaño y SHA-256 de cada uno. La geometría provincial y las divisas de referencia se conservan en `recursos/`; no constituyen una base adicional de resultados electorales. Los nombres de archivo se resuelven mediante las rutinas de compatibilidad del notebook: no es necesario renombrar las fuentes manualmente para cada módulo histórico.
 
 ## Cómo se recorre el Atlas
 
@@ -75,13 +53,32 @@ Los Excel originales se conservan sin reescritura. El [manifiesto de esta entreg
 | Valores visibles | Mostrar u ocultar etiquetas cuando la figura admite esa opción. El cursor conserva el detalle. |
 | Restablecer | Recuperar el estado inicial de los controles. |
 | Guardar vista / Cargar vista | Conservar y volver a cargar la configuración de consulta admitida por la aplicación. |
-| Vista completa | Ampliar el espacio del visor para explorar tablas y figuras. |
+| Vista completa | Activa la pantalla completa desde la barra superior, incluso en Inicio. |
+| Ampliar gráfica | Enfoca una gráfica o matriz y mantiene sus controles y exportaciones. |
+| Vista dividida | Elige qué consulta se muestra a izquierda y derecha, permite intercambiar paneles y volver a las pestañas. |
+| Buscar e ir a una gráfica | Abre el índice de secciones y títulos o salta dentro de la sección activa. |
+| Más opciones | Reúne tamaño de texto, valores visibles, restablecimiento y gestión de vistas. |
 | Pestañas y botón + | Mantener recorridos dentro de la misma aplicación y abrir otros temas. |
 | Navegación interna de sección | Acceder a los bloques de una sección extensa y localizar sus gráficas. |
 
+### Guía integrada y vista dividida
+
+Desde **Inicio y guía de uso**, el croquis interactivo explica cada control. Las guías desplegables cubren búsqueda, pestañas, comparación, filtros, gráficas, registros, guardado y exportación. Para comparar dos consultas, abre las pestañas con el botón **+**, elige **Vista dividida** y selecciona el contenido de cada panel.
+
+<details>
+<summary>Capturas · 3</summary>
+
+![Vista dividida entre Competencia y Partidos y territorio](assets/screenshots/35-UX-vista-dividida-entre-competencia-y-partidos-y-territorio.webp)
+
+![Gráfica ampliada con pestañas visibles](assets/screenshots/36-UX-grafica-ampliada-con-pestanas-visibles.webp)
+
+![Guía de uso interactiva integrada](assets/screenshots/37-UX-guia-de-uso-interactiva-integrada.webp)
+
+</details>
+
 ### Conexiones entre resultados, personas y partidos
 
-Los vínculos contextuales conectan perfiles partidarios, consulta nominal, cartografía, participación, representación y laboratorio. Un nombre identificado puede abrir el Explorador de personas y su historia; un partido puede trasladar su contexto hacia mapas o territorio. Las gráficas que admiten selección nominal permiten revisar las personas o registros que forman un segmento.
+Los vínculos contextuales conectan perfiles partidarios, consulta nominal, cartografía, participación, representación y Visualizador de datos. Un nombre identificado puede abrir el Explorador de personas y su historia; un partido puede trasladar su contexto hacia mapas o territorio. Las gráficas que admiten selección nominal permiten revisar las personas o registros que forman un segmento.
 
 No todos los textos impresos son un enlace ni todas las capas visuales tienen el mismo tipo de clic. La identificación depende de que exista correspondencia nominal en el conjunto. La navegación conserva el contexto implementado por cada módulo; una búsqueda general no sustituye la inspección del detalle y de sus notas.
 
@@ -95,9 +92,18 @@ No todos los textos impresos son un enlace ni todas las capas visuales tienen el
 
 ## Recorrido completo
 
-### 00 · Presentación
+### 00 · Inicio y guía de uso
 
 La entrada explica el propósito del Atlas, autoría, contexto, cobertura, fuentes y rutas recomendadas. Sus accesos llevan a participación, territorio, personas y datos; las tarjetas resumen el alcance del producto. Es una orientación para el público, además de las 22 secciones analíticas y documentales siguientes.
+
+Incluye guía de usuario interactiva, control de tamaño de texto y rutas de consulta y exportación.
+
+<details>
+<summary>Capturas · 1</summary>
+
+![Inicio del Atlas](assets/screenshots/01-00-inicio-del-atlas.webp)
+
+</details>
 
 ### 01 · Panorama
 
@@ -117,9 +123,10 @@ Reconocer los principales cambios en participación, competencia, oferta y repre
 
 **Interacción y lectura:** Intervalo, territorio y elección de detalle. La navegación interna permite llegar a participación, competencia y representación desde la misma lectura inicial.
 
-<details><summary>Capturas de esta sección</summary>
+<details>
+<summary>Capturas · 1</summary>
 
-![Panorama · vista 45](assets/screenshots/01-panorama.png)
+![Panorama histórico y abstencionismo](assets/screenshots/02-01-panorama-historico-y-abstencionismo.webp)
 
 </details>
 
@@ -140,9 +147,12 @@ Comparar participación, abstención y composición de los sufragios desde Costa
 
 **Interacción y lectura:** Arena, medida, nivel territorial, presentación en cantidades o porcentajes según la vista, selección territorial y rango de elecciones. Los colores provinciales ayudan a mantener el contexto; las marcas de extremos permiten identificar valores destacados.
 
-<details><summary>Capturas de esta sección</summary>
+La comparación nacional presidencial distingue el total nacional con exterior y la serie territorial sin exterior. La marca de cobertura documenta el inicio del voto presidencial en el exterior.
 
-![Participación · vista 21](assets/screenshots/02-participacion.png)
+<details>
+<summary>Capturas · 1</summary>
+
+![Matriz provincial de abstencionismo legislativo](assets/screenshots/03-02-matriz-provincial-de-abstencionismo-legislativo.webp)
 
 </details>
 
@@ -161,9 +171,12 @@ Distinguir cantidad de partidos, concentración del voto y competencia efectiva.
 
 **Interacción y lectura:** Indicador de competencia, arena y filtros globales. Los valores del cursor y las descargas permiten identificar el proceso y la escala de cada observación.
 
-<details><summary>Capturas de esta sección</summary>
+**Voto del partido que ganó la Presidencia.** Gráfica conectada por elección con círculos de Presidencia, rombos de Diputaciones, cuotas en votos válidos, diferencia en puntos porcentuales y tabla descargable. Usa siete provincias y el voto presidencial de primera ronda. El asterisco identifica ganadores definidos en segunda ronda. El selector de competencia también ofrece concentración, margen y volatilidad nominal según ámbito.
 
-![Competencia · vista 61](assets/screenshots/03-competencia.png)
+<details>
+<summary>Capturas · 1</summary>
+
+![Voto presidencial y legislativo del partido ganador de la Presidencia](assets/screenshots/04-03-voto-presidencial-y-legislativo-del-partido-ganador-de-la-presidencia.webp)
 
 </details>
 
@@ -183,9 +196,10 @@ Comparar las distribuciones agregadas de voto presidencial y legislativo sin atr
 
 **Interacción y lectura:** Partido, elección y periodo. La comparación usa primera ronda presidencial; un resultado agregado diferente no identifica qué personas dividieron su voto.
 
-<details><summary>Capturas de esta sección</summary>
+<details>
+<summary>Capturas · 1</summary>
 
-![Presidencia / diputaciones · vista 29](assets/screenshots/04-quiebre-voto.png)
+![Ranking provincial del quiebre del voto](assets/screenshots/05-04-ranking-provincial-del-quiebre-del-voto.webp)
 
 </details>
 
@@ -205,9 +219,10 @@ Examinar el peso del electorado y la distribución territorial de las diputacion
 
 **Interacción y lectura:** Elección de detalle e intervalo. Los hitos de redistribución ayudan a contextualizar los cambios; una brecha territorial no equivale a una evaluación causal del sistema electoral.
 
-<details><summary>Capturas de esta sección</summary>
+<details>
+<summary>Capturas · 1</summary>
 
-![Padrón y escaños · vista 7](assets/screenshots/05-padron-escanos.png)
+![Representación territorial relativa al padrón](assets/screenshots/06-05-representacion-territorial-relativa-al-padron.webp)
 
 </details>
 
@@ -228,9 +243,10 @@ Estudiar la conversión de los sufragios legislativos en representación partida
 
 **Interacción y lectura:** Vista de arenas, partido y filtros temporales. Los votos a partidos sin diputaciones no se interpretan como ausencia de representación jurídica de las personas votantes.
 
-<details><summary>Capturas de esta sección</summary>
+<details>
+<summary>Capturas · 1</summary>
 
-![Votos y escaños · vista 51](assets/screenshots/06-votos-escanos.png)
+![Voto válido a partidos sin diputaciones](assets/screenshots/07-06-voto-valido-a-partidos-sin-diputaciones.webp)
 
 </details>
 
@@ -254,11 +270,16 @@ Consultar el escrutinio territorial y su contexto con un mapa provincial siempre
 | **Escaños provinciales del partido presidencial** | Composición territorial de la bancada del partido ganador de la Presidencia. |
 | **Comparador cartográfico entre arenas** | Voto presidencial, legislativo y brecha del partido seleccionado; distribución y tendencia contextual. |
 
-**Interacción y lectura:** Elección, Presidencia o Diputaciones, ronda solo cuando corresponde a Presidencia, provincia, cantón, distrito, total o comparación territorial y modo de presentación. El mapa se apila sobre el resultado para evitar recortes. El botón de regreso al total de Costa Rica y la navegación territorial permiten recuperar el contexto. Esta sección conserva el comportamiento aprobado de la V38.
+**Interacción y lectura:** Elección, Presidencia o Diputaciones, ronda solo cuando corresponde a Presidencia, provincia, cantón, distrito, total o comparación territorial y modo de presentación. El mapa se apila sobre el resultado para evitar recortes. El botón de regreso al total de Costa Rica y la navegación territorial permiten recuperar el contexto.
 
-<details><summary>Capturas de esta sección</summary>
+El hemiciclo permite resaltar una bancada y recorrer la historia en sincronía con los mapas. La tarjeta de exterior permite consultar su resultado por separado cuando existe.
 
-![Presidencia y Asamblea · vista 23](assets/screenshots/07-escrutinio.png)
+<details>
+<summary>Capturas · 2</summary>
+
+![Composición de la Asamblea y fórmula presidencial electa](assets/screenshots/08-07-composicion-de-la-asamblea-y-formula-presidencial-electa.webp)
+
+![Mapa presidencial provincial y voto en el exterior](assets/screenshots/09-07-mapa-presidencial-provincial-y-voto-en-el-exterior.webp)
 
 </details>
 
@@ -285,9 +306,14 @@ Distinguir quién recibe más votos de quién domina una mayor cantidad de unida
 
 **Interacción y lectura:** Arena, dimensión territorial, lectura provincial por votos/cantones/distritos, periodo y partido según bloque. Las segundas rondas se exploran separadamente. Las descargas de composición pueden ser individuales o conjuntas; el alcance de cada botón acompaña a la figura. Una victoria en una provincia puede diferir de la mayoría de sus cantones o distritos, y la cobertura observada no certifica escala jurídica.
 
-<details><summary>Capturas de esta sección</summary>
+**Lectura nacional.** Matrices de primeros lugares por votos, predominio territorial y diferencias. Para Presidencia se puede comparar primera ronda con ganador definitivo. **Composición en ambas arenas.** Disponible en las cuatro escalas, con denominadores propios, barras de resumen, comparación provincial, consulta por partido y elección, y detalle de empates. Las comparaciones subnacionales entre arenas usan primera ronda presidencial.
 
-![Partidos y territorio · vista 19](assets/screenshots/08-partidos-territorio.png)
+<details>
+<summary>Capturas · 2</summary>
+
+![Comparación de primeros lugares provinciales por arena](assets/screenshots/10-08-comparacion-de-primeros-lugares-provinciales-por-arena.webp)
+
+![Composición por partido, elección y arena](assets/screenshots/11-08-composicion-por-partido-eleccion-y-arena.webp)
 
 </details>
 
@@ -307,9 +333,10 @@ Explorar la oferta nominal y las características de las listas legislativas.
 
 **Interacción y lectura:** Población, condición propietaria/suplente, sexo, partido, resultado, trayectoria y texto libre según vista. Los nombres identificados permiten abrir el Explorador de personas.
 
-<details><summary>Capturas de esta sección</summary>
+<details>
+<summary>Capturas · 1</summary>
 
-![Candidaturas · vista 1](assets/screenshots/09-candidaturas.png)
+![Exploración nominal de candidaturas](assets/screenshots/12-09-exploracion-nominal-de-candidaturas.webp)
 
 </details>
 
@@ -330,11 +357,12 @@ Comparar composición de la oferta y acceso documentado a los cargos por sexo.
 
 **Interacción y lectura:** Población, partido y filtros globales; los clics conservan año, sexo y resultado en la consulta nominal. Los valores desconocidos se distinguen de los ceros.
 
-<details><summary>Capturas de esta sección</summary>
+Las series por sexo distinguen poblaciones presidenciales y legislativas. Incluyen hitos normativos, enlaces a sus fuentes y denominadores por elección.
 
-![Sexo y representación · vista 41](assets/screenshots/10-sexo-representacion.png)
+<details>
+<summary>Capturas · 1</summary>
 
-![Sexo y representación · vista 47](assets/screenshots/10-sexo-composicion.png)
+![Composición por sexo en la primera vicepresidencia](assets/screenshots/13-10-composicion-por-sexo-en-la-primera-vicepresidencia.webp)
 
 </details>
 
@@ -360,9 +388,14 @@ Reconstruir recorridos nominales entre candidaturas, elecciones, partidos, provi
 
 **Interacción y lectura:** Población, origen, destino, cargo, resultado, sexo y partido según el análisis. Una persona puede aportar varias transiciones; los casos no se equiparan automáticamente a personas distintas. El antecedente de 1990 se documenta sin atribuciones jurídicas automáticas.
 
-<details><summary>Capturas de esta sección</summary>
+<details>
+<summary>Capturas · 3</summary>
 
-![Personas y trayectorias · vista 15](assets/screenshots/11-trayectorias.png)
+![Evolución histórica de las dobles postulaciones](assets/screenshots/14-11-evolucion-historica-de-las-dobles-postulaciones.webp)
+
+![Movimientos de candidaturas entre provincias](assets/screenshots/15-11-movimientos-de-candidaturas-entre-provincias.webp)
+
+![Tarjetas de casos de doble postulación](assets/screenshots/16-11-tarjetas-de-casos-de-doble-postulacion.webp)
 
 </details>
 
@@ -381,9 +414,10 @@ Reunir la trayectoria electoral documentada de una persona en un solo perfil.
 
 **Interacción y lectura:** Selector nominal y búsqueda; otros módulos pueden abrir directamente la identidad seleccionada. Los vínculos se basan en la conciliación nominal, no en una verificación civil exhaustiva.
 
-<details><summary>Capturas de esta sección</summary>
+<details>
+<summary>Capturas · 1</summary>
 
-![Explorador de personas · vista 59](assets/screenshots/12-explorador-personas.png)
+![Perfil electoral nominal y cronología](assets/screenshots/17-12-perfil-electoral-nominal-y-cronologia.webp)
 
 </details>
 
@@ -401,11 +435,10 @@ Identificar las fórmulas que compitieron en una elección y abrir las trayector
 
 **Interacción y lectura:** Elección y consulta nominal. Se conserva la visualización con colores y vínculos; no se muestran dos versiones repetidas de la misma cuadrícula.
 
-<details><summary>Capturas de esta sección</summary>
+<details>
+<summary>Capturas · 1</summary>
 
-![Fórmulas presidenciales · vista 43](assets/screenshots/13-formulas.png)
-
-![Fórmulas presidenciales · vista 57](assets/screenshots/13-formulas-consulta.png)
+![Fórmulas y cronología de presidencias electas](assets/screenshots/18-13-formulas-y-cronologia-de-presidencias-electas.webp)
 
 </details>
 
@@ -424,17 +457,16 @@ Explorar coincidencias nominales entre personas distintas y facilitar la revisi�
 
 **Interacción y lectura:** Población, criterio de coincidencia, persona de referencia, apellido, sexo, partido y resultado según el bloque. Compartir uno o dos apellidos no demuestra parentesco ni la existencia de una familia política.
 
-<details><summary>Capturas de esta sección</summary>
+<details>
+<summary>Capturas · 1</summary>
 
-![Apellidos · vista 5](assets/screenshots/14-apellidos-coincidencias.png)
-
-![Apellidos · vista 31](assets/screenshots/14-apellidos-personas.png)
+![Tabla de coincidencias de apellidos](assets/screenshots/19-14-tabla-de-coincidencias-de-apellidos.webp)
 
 </details>
 
 ### 15 · Diseño de papeletas
 
-Relacionar características documentadas de las papeletas legislativas con su contexto histórico.
+Relacionar características documentadas de las papeletas presidenciales y legislativas con su contexto histórico.
 
 | Figura, vista o función | Qué permite analizar |
 |---|---|
@@ -445,9 +477,14 @@ Relacionar características documentadas de las papeletas legislativas con su co
 
 **Interacción y lectura:** Elección y característica. La matriz no sustituye el facsímil original; una ausencia documental no equivale a ausencia del elemento impreso.
 
-<details><summary>Capturas de esta sección</summary>
+Presidencia y Diputaciones tienen codificación propia. La evolución presidencial separa las rondas; la figura de distribución relaciona indicadores de escrutinio con la característica documental seleccionada.
 
-![Diseño de papeletas · vista 11](assets/screenshots/15-papeletas.png)
+<details>
+<summary>Capturas · 2</summary>
+
+![Familias de diseño de papeletas por elección y ronda](assets/screenshots/20-15-familias-de-diseno-de-papeletas-por-eleccion-y-ronda.webp)
+
+![Diseño de papeletas y distribución del voto no válido](assets/screenshots/21-15-diseno-de-papeletas-y-distribucion-del-voto-no-valido.webp)
 
 </details>
 
@@ -466,9 +503,10 @@ Examinar denominaciones partidarias y registros administrativos sin asumir conti
 
 **Interacción y lectura:** Estado registral, filtro de denominaciones y periodo de lectura según vista. Las fechas y vacíos se conservan como datos de la fuente.
 
-<details><summary>Capturas de esta sección</summary>
+<details>
+<summary>Capturas · 1</summary>
 
-![Nombres y cancelaciones · vista 49](assets/screenshots/16-nombres-cancelaciones.png)
+![Cronología de nombres y cancelaciones](assets/screenshots/22-16-cronologia-de-nombres-y-cancelaciones.webp)
 
 </details>
 
@@ -495,11 +533,10 @@ Consolidar lo documentado sobre una denominación y conectarlo con el resto del 
 
 **Interacción y lectura:** Un único selector partidario, intervalo y territorio. Los subpaneles de territorio, representación y personas complementan el perfil consolidado. Las cifras registrales pueden tener cobertura temporal distinta, indicada en la tarjeta.
 
-<details><summary>Capturas de esta sección</summary>
+<details>
+<summary>Capturas · 1</summary>
 
-![Perfiles de partidos · vista 39](assets/screenshots/17-perfiles-partido.png)
-
-![Perfiles de partidos · vista 27](assets/screenshots/17-perfiles-territorio.png)
+![Perfil de partido y cantones encabezados](assets/screenshots/23-17-perfil-de-partido-y-cantones-encabezados.webp)
 
 </details>
 
@@ -522,13 +559,10 @@ Comparar medidas de las siete provincias, sus cambios y su evolución dentro de 
 
 **Interacción y lectura:** Arena, modo, medida, partido, elección de referencia y provincia. Los faltantes se mantienen como tales; la brecha de un partido no se confunde con la distancia entre distribuciones completas. Esta sección es distinta del visor de escrutinio de la sección 07.
 
-<details><summary>Capturas de esta sección</summary>
+<details>
+<summary>Capturas · 1</summary>
 
-![Mapas provinciales · vista 9](assets/screenshots/18-mapas-detalle.png)
-
-![Mapas provinciales · vista 17](assets/screenshots/18-mapas-evolucion.png)
-
-![Mapas provinciales · vista 25](assets/screenshots/18-mapas-participacion.png)
+![Evolución comparada de la participación provincial](assets/screenshots/24-18-evolucion-comparada-de-la-participacion-provincial.webp)
 
 </details>
 
@@ -551,13 +585,49 @@ Distinguir resultados de candidaturas, personas electas, intentos previos y ante
 
 **Interacción y lectura:** Cargo, unidad de análisis, población y filtros de trayectoria. Los porcentajes de antecedentes cuentan eventos anteriores; no equivalen a porcentajes de personas. El redondeo visible puede distribuir restos para sumar 100,0 %, y el CSV conserva el valor sin redondear.
 
-<details><summary>Capturas de esta sección</summary>
+Los puentes de carrera muestran origen, destino y resultado agrupados por persona. Las distribuciones horizontales separan cargos ganados antes y cargos disputados sin victoria previa.
 
-![Éxito electoral · vista 55](assets/screenshots/19-exito-electoral.png)
+<details>
+<summary>Capturas · 3</summary>
+
+![Casos nominales y resultados de candidaturas](assets/screenshots/25-19-casos-nominales-y-resultados-de-candidaturas.webp)
+
+![Puentes de carrera entre Diputación y Presidencia](assets/screenshots/26-19-puentes-de-carrera-entre-diputacion-y-presidencia.webp)
+
+![Cargos ganados antes de resultar electo en Presidencia](assets/screenshots/27-19-cargos-ganados-antes-de-resultar-electo-en-presidencia.webp)
 
 </details>
 
-### 20 · Laboratorio
+### 20 · Explorador de datos
+
+Construir consultas y descargas verificables de las tablas que alimentan el Atlas.
+
+| Figura, vista o función | Qué permite analizar |
+|---|---|
+| **Centro de datos: consulta personalizada** | Selección del conjunto, arena, población y texto de búsqueda. |
+| **Filtros de resultados y candidaturas** | Provincia, partido, año, sexo, condición y resultado cuando existen en la tabla. |
+| **Selector de columnas** | Mostrar, ocultar, seleccionar todas o limpiar columnas exportables. |
+| **Tabla consultable** | Vista de filas y columnas seleccionadas, con información del conjunto y filtros. |
+| **Descarga de selección** | CSV de la consulta activa; no confundir con la descarga de la tabla completa. |
+| **Descargas temáticas y fuentes originales** | Acceso a conjuntos derivados y al paquete de bases disponible en el proyecto. |
+| **Conciliación de nombres** | Decisiones nominales y registros de auditoría para revisar cómo se vinculan las personas. |
+
+**Interacción y lectura:** Los controles se adaptan al esquema de cada conjunto. La aplicación ofrece descargas locales; algunos archivos auxiliares requieren conservar la carpeta salidas junto al HTML.
+
+**Consola SQL y Python.** El catálogo muestra fuentes, hojas, columnas y filas. SQL local usa SQLite; con Python se puede usar `tabla("metricas")`, `sql(...)`, `%%sql` y `graficar(...)`. Al ejecutar se puede inspeccionar el código, las tablas leídas, el resultado y enviarlo al Visualizador. La descarga pública de los nueve Excel está depurada para consulta.
+
+<details>
+<summary>Capturas · 3</summary>
+
+![Consola Python y resultados tabulares](assets/screenshots/28-20-consola-python-y-resultados-tabulares.webp)
+
+![Consulta personalizada y columnas de exportación](assets/screenshots/29-20-consulta-personalizada-y-columnas-de-exportacion.webp)
+
+![Serie de abstencionismo construida en la consola](assets/screenshots/30-20-serie-de-abstencionismo-construida-en-la-consola.webp)
+
+</details>
+
+### 21 · Visualizador de datos
 
 Cruzar los conjuntos integrados y explorar relaciones estadísticas con observaciones y denominadores inspeccionables.
 
@@ -575,31 +645,16 @@ Cruzar los conjuntos integrados y explorar relaciones estadísticas con observac
 
 **Interacción y lectura:** Universo, arena, nivel territorial, tarea, variables X/Y, color de puntos y variables múltiples según método. Se requieren casos completos y variación suficiente. Los resultados son exploratorios: correlación, regresión, componentes y grupos no establecen causalidad ni parentesco.
 
-<details><summary>Capturas de esta sección</summary>
+**Resultados del Explorador.** Configura ejes y tipo de gráfica sobre el resultado recibido de la consola, revisa el código, exporta PNG y vuelve a la consulta original.
 
-![Laboratorio · vista 37](assets/screenshots/20-laboratorio.png)
+<details>
+<summary>Capturas · 3</summary>
 
-</details>
+![Configuración de una gráfica a partir de la consola](assets/screenshots/31-21-configuracion-de-una-grafica-a-partir-de-la-consola.webp)
 
-### 21 · Explorador de datos
+![Dispersión territorial y ajuste lineal](assets/screenshots/32-21-dispersion-territorial-y-ajuste-lineal.webp)
 
-Construir consultas y descargas verificables de las tablas que alimentan el Atlas.
-
-| Figura, vista o función | Qué permite analizar |
-|---|---|
-| **Centro de datos: consulta personalizada** | Selección del conjunto, arena, población y texto de búsqueda. |
-| **Filtros de resultados y candidaturas** | Provincia, partido, año, sexo, condición y resultado cuando existen en la tabla. |
-| **Selector de columnas** | Mostrar, ocultar, seleccionar todas o limpiar columnas exportables. |
-| **Tabla consultable** | Vista de filas y columnas seleccionadas, con información del conjunto y filtros. |
-| **Descarga de selección** | CSV de la consulta activa; no confundir con la descarga de la tabla completa. |
-| **Descargas temáticas y fuentes originales** | Acceso a conjuntos derivados y al paquete de bases disponible en el proyecto. |
-| **Conciliación de nombres** | Decisiones nominales y registros de auditoría para revisar cómo se vinculan las personas. |
-
-**Interacción y lectura:** Los controles se adaptan al esquema de cada conjunto. La aplicación ofrece descargas locales; algunos archivos auxiliares requieren conservar la carpeta salidas junto al HTML.
-
-<details><summary>Capturas de esta sección</summary>
-
-![Explorador de datos · vista 3](assets/screenshots/21-explorador-datos.png)
+![Análisis de componentes principales](assets/screenshots/33-21-analisis-de-componentes-principales.webp)
 
 </details>
 
@@ -619,9 +674,10 @@ Hacer explícitos el alcance, las unidades de análisis, las fórmulas y las cau
 
 **Interacción y lectura:** Lectura de notas, tablas y vínculos. La aplicación complementa la consulta de las fuentes institucionales y conserva los faltantes y restricciones de cobertura.
 
-<details><summary>Capturas de esta sección</summary>
+<details>
+<summary>Capturas · 1</summary>
 
-![Metodología y fuentes · vista 35](assets/screenshots/22-metodologia.png)
+![Metodología, fórmulas y fuentes](assets/screenshots/34-22-metodologia-formulas-y-fuentes.webp)
 
 </details>
 
@@ -664,137 +720,44 @@ La conciliación nominal conserva las grafías de origen y sus decisiones audita
 
 La normalización conserva controles específicos de las fuentes. Por ejemplo, en el registro legislativo de 1974 se distingue el total reportado en la fuente del emitido analítico construido como válidos + blancos + nulos. Las notas de cobertura y los registros de conciliación deben acompañar cualquier reutilización publicable. Las series de recurrencia y éxito describen la historia **observada**: una primera aparición en estas bases no demuestra que sea la primera experiencia política de la persona.
 
-## Instalación y reproducción
 
-### Entorno de trabajo
+## Reproducción local y publicación
 
-Se recomienda Python 3.11 o 3.12 en un entorno virtual. El entorno debe instalarse antes de ejecutar el notebook; no se distribuye una carpeta virtual específica de la computadora del autor.
+Instala Python 3.11 o 3.12. Desde la raíz del proyecto:
 
 ```bash
 python -m venv .venv
-```
-
-En macOS/Linux:
-
-```bash
 source .venv/bin/activate
-```
-
-En PowerShell:
-
-```powershell
-.venv\Scripts\Activate.ps1
-```
-
-Después de activar el entorno:
-
-```bash
 python -m pip install -r requirements-dev.txt
-python -m jupyterlab Atlas_Electoral_V38_Publico.ipynb
+python -m jupyterlab Atlas_Electoral_Generador.ipynb
 ```
 
-Ejecutar **todas las celdas en orden**, desde la raíz del proyecto. Conservar los ocho Excel y `recursos/`. El notebook resuelve nombres compatibles, integra fuentes, verifica cálculos y aplica las capas de presentación hasta producir el HTML de la raíz. No abrir una salida intermedia como si fuera la aplicación final. Una ejecución completa puede tardar y usar memoria considerable, especialmente al integrar detalle cantonal y distrital y construir el HTML autocontenido.
+Ejecuta las celdas en orden con los nueve libros y `recursos/`. El cuaderno escribe `index.html` en la raíz y los derivados bajo `salidas/`. Consulta la aplicación por HTTP al comprobar la vista dividida y las descargas. Los datos principales, Plotly y SQL están incorporados. El primer uso de Python en el Explorador carga Pyodide y pandas por internet.
 
-Las dependencias mínimas están en [requirements.txt](requirements.txt); JupyterLab se añade en [requirements-dev.txt](requirements-dev.txt). No se requiere un servidor ni una cuenta en un servicio de visualización para abrir el resultado local. La construcción genera derivados; las bases originales permanecen intactas.
+| Ruta | Función |
+| --- | --- |
+| `Atlas_Electoral_Generador.ipynb` | Integración y generación reproducible |
+| `recursos/` | Pipeline, plantillas, scripts, estilos, geometría y divisas |
+| `salidas/` | Derivados analíticos, controles y materiales de trabajo |
+| `publicacion/Atlas_Bases_Electorales_Publicas.zip` | Paquete de consulta preparado para la descarga en Pages |
+| `scripts/preparar_pages.py` | Valida y aísla los archivos autorizados para servir |
+| `.github/workflows/pages.yml` | Comprueba y publica el sitio estático con GitHub Actions |
+| `assets/screenshots/` | 37 capturas originales WebP y catálogo de nombres |
+| `assets/branding/` | Portada compuesta con Pillow a partir de capturas reales |
+| `docs/MANUAL_TECNICO.md` | Arquitectura, contratos, operación, mantenimiento y diagnóstico |
 
-### Usar la copia comprimida
+GitHub Pages sirve una copia preparada del HTML y el ZIP público de consulta. El flujo usa el HTML versionado directamente. Véase el [manual técnico](docs/MANUAL_TECNICO.md#publicación-y-recuperación) para activar la fuente **GitHub Actions**, validar la salida y recuperar una publicación.
 
-El HTML autocontenido supera el límite por archivo normal de GitHub. Para conservar exactamente la aplicación sin recortarla ni cambiar sus cálculos, el repositorio incluye una copia comprimida y un restaurador:
+## Descargas
 
-```bash
-python scripts/restaurar_aplicacion.py
-```
-
-El restaurador verifica el SHA-256 antes de escribir el HTML y evita sobrescribir un archivo diferente por accidente. Para sustituir deliberadamente una salida local regenerada, usar `--replace`. El ZIP completo de entrega ya incluye el HTML descomprimido; el archivo de `dist/` permite conservar también una copia adecuada para el repositorio.
-
-### Verificar el proyecto
-
-```bash
-python scripts/verificar_proyecto.py
-```
-
-Comprueba las ocho fuentes mediante SHA-256, el formato JSON y la sintaxis Python de las celdas, la estructura documental, las rutas locales del README, dimensiones y tamaño de la portada y la aplicación comprimida. Este control estático no sustituye la validación con declaratorias ni una prueba visual real del navegador. El [informe de revisión de esta entrega](docs/VERIFICACION_V38.md) separa las verificaciones ejecutadas de sus límites.
-
-## Estructura del proyecto
-
-| Ruta | Papel |
-|---|---|
-| `Atlas_Electoral_V38_Publico.ipynb` | Punto de entrada reproducible para construir la edición pública. |
-| `Atlas_Electoral_Costa_Rica_1953_2026.html` | Aplicación completa local; generada e ignorada por Git para evitar subir un archivo mayor de 100 MiB. |
-| Ocho archivos `.xlsx` de la raíz | Fuentes documentales incorporadas. |
-| `recursos/` | Pipeline, geometría, divisas, plantillas, JavaScript, CSS y módulos de compatibilidad usados por el notebook. |
-| `integrar_territorios.py`, `construir_interfaz.py`, `conciliar_resultados.py`, `completar_interfaz.py`, `publicar_interfaz.py`, `publicar_aplicacion.py` | Etapas de integración territorial, construcción de interfaz, conciliación y publicación, con nombres funcionales y referencias sincronizadas en el notebook. |
-| `salidas/` | Datos derivados, auditorías y descargas auxiliares. Se conservan en la entrega completa y pueden reconstruirse. |
-| `dist/` | Aplicación comprimida y manifiesto de integridad. |
-| `scripts/` | Restauración y comprobaciones de la distribución. |
-| `assets/branding/` | Portada SVG editable y PNG listo para README/social preview. |
-| `assets/screenshots/` | Capturas seleccionadas aportadas para documentar la interfaz. |
-| `docs/` | Catálogos funcional y técnico, fuentes, guía de actualización e informe de verificación. |
-| `.gitattributes` | Clasificación del código fuente y exclusión estadística de productos generados. |
-| `.gitignore` | Exclusión de entornos, cachés y salidas reproducibles en commits nuevos. |
-| `LICENSE`, `NOTICE.md`, `CITATION.cff` | Licencia del código, límites de derechos y metadatos de cita. |
-
-Los archivos de implementación tienen nombres funcionales estables. El notebook, sus recursos incorporados y los pasos de construcción utilizan las mismas rutas. La edición pública vigente es **38**; los números de publicación se reservan para el producto entregado, no para los nombres de cada módulo.
-
-## Descargas y exportaciones
-
-### Desde una figura
-
-**PNG** sirve para imágenes rasterizadas; **SVG** conserva elementos vectoriales cuando el constructor de la figura lo permite; **CSV** contiene los registros o el resumen que respalda esa vista. El título y el contexto de la selección forman parte de las exportaciones implementadas. Las figuras con controles de exportación propios deben descargarse desde ese bloque, no desde el de una gráfica vecina.
-
-En las composiciones de primeros lugares de la sección 08 existen vistas nacional y provincial y una salida conjunta. Conviene elegir explícitamente el alcance de la descarga. Una figura descargada no equivale a exportar todo el conjunto integrado ni las ocho bases originales.
-
-### Desde una tabla o consulta
-
-Las descargas distinguen selección filtrada, tabla temática y fuente original. En el Explorador de datos se pueden elegir columnas, filtros y población antes de exportar. Las tablas de personas y antecedentes permiten revisar los casos que contribuyen a un porcentaje, una matriz o un flujo. Para reproducir el análisis, conservar también el periodo, territorio, arena, unidad y denominador usados.
-
-### Para artículos y presentaciones
-
-Preferir SVG para diagramación vectorial y PNG para compatibilidad. Revisar etiquetas largas, leyendas y contexto tras exportar. Citar la fuente institucional pertinente además del software. El tamaño de una figura dentro del visor y el tamaño de su descarga pueden ser distintos: la exportación debe inspeccionarse antes de incorporarla a un documento.
-
-## Mantenimiento de esta distribución
-
-### Actualizar los archivos de una copia local
-
-1. Extraer el paquete en una carpeta temporal y revisar su contenido.
-2. Copiar los archivos visibles a la carpeta de trabajo del repositorio, conservando la carpeta `.git` que ya tiene la copia local. La entrega conserva también los archivos ocultos aportados; no es necesario reemplazar una `.git` local más reciente por la copia del paquete.
-3. Copiar `.gitattributes` y `.gitignore` de esta entrega: forman parte de la configuración de clasificación y exclusión de archivos.
-4. Revisar los cambios en GitHub Desktop o Git y comprobar que las fuentes, notebook, recursos, documentación y portada aparecen como se espera.
-5. Publicar mediante el flujo normal del repositorio. Este paquete no crea commits ni publica cambios automáticamente.
-
-**Un archivo ya versionado no deja de estarlo por añadirlo a `.gitignore`.** Si la copia local todavía tiene checkpoints o derivados rastreados, retirarlos solo del índice conserva los archivos físicos. Antes de hacerlo, revisar la lista con `git ls-files`. El procedimiento y los ejemplos están en [ACTUALIZAR_REPOSITORIO.md](docs/ACTUALIZAR_REPOSITORIO.md). No borrar `.git`: contiene la asociación con el remoto y el historial.
-
-### Lenguajes en GitHub
-
-El notebook se identifica como Python mediante `.gitattributes`; los HTML y datos generados, la distribución comprimida y las capturas se excluyen de las estadísticas de código. El JavaScript y CSS de implementación siguen siendo código fuente real, sin disfrazarse como Python. GitHub recalcula su clasificación al procesar la rama publicada; el porcentaje exacto depende de los archivos rastreados y sus tamaños.
-
-Referencias: [Linguist: clasificación](https://github.com/github-linguist/linguist/blob/main/docs/how-linguist-works.md), [atributos de clasificación](https://github.com/github-linguist/linguist/blob/main/docs/overrides.md) y [límites de archivos de GitHub](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github).
-
-### Catálogos y trazabilidad
-
-- [Catálogo funcional de las 22 secciones](docs/catalogo-secciones-v38.json): vistas, objetivos y controles descritos en este README.
-- [Inventario técnico de llamadas visuales](docs/INVENTARIO_VISUAL.md): rótulos literales detectados en los constructores del HTML, con módulo y línea. Incluye capas de compatibilidad y no debe usarse como conteo de figuras activas.
-- [Inventario en JSON](docs/inventario-llamadas-visuales.json): formato reutilizable del catálogo técnico.
-- [Fuentes con SHA-256](docs/fuentes-v38.json): integridad de los ocho archivos de entrada.
-- [Verificación V38](docs/VERIFICACION_V38.md): comprobaciones efectivamente realizadas y límites de la revisión.
-
-## Capturas y portada
-
-La galería usa capturas aportadas del Atlas; los paneles desplegables de cada sección permiten recorrerlas sin convertir el README en una pared de imágenes. No se fabricaron capturas de funcionalidades faltantes. Una sección puede tener varias vistas y una captura solo representa la selección que muestra.
-
-La portada nueva está en [PNG](assets/branding/atlas-electoral-v38.png) y en [SVG editable](assets/branding/atlas-electoral-v38.svg). Se creó como una composición vectorial con la geometría provincial distribuida en el proyecto, sin cifras electorales ficticias ni logos institucionales añadidos. El PNG mide **1280 × 640 píxeles** y pesa menos de **1 MB**, apto para cargarlo manualmente como social preview del repositorio. Cambiar el README no cambia por sí solo la social preview: esa imagen se selecciona en los ajustes de GitHub.
-
-Referencia: [personalizar la vista previa social de un repositorio](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/customizing-your-repositorys-social-media-preview).
+Las visualizaciones que lo admiten ofrecen PNG, SVG o CSV. Las tablas y la consola permiten descargar los datos de la consulta activa. Confirma el rango, el ámbito, la arena, la unidad de observación y el denominador antes de reutilizar una cifra. El catálogo de capturas registra los nombres recibidos y su ruta reproducible.
 
 ## Licencia y cita
 
-La distribución actual de la **versión 38** se presenta bajo una [licencia propietaria de evaluación y reserva de derechos](LICENSE), respecto de los derechos que correspondan a Juan Ignacio Garbanzo Fallas. La evaluación autorizada no implica permiso general de integración productiva, modificación, redistribución o explotación comercial del material reservado. Esos usos requieren autorización escrita o un acuerdo específico de las partes legitimadas.
+Consulta [LICENSE](LICENSE), [NOTICE.md](NOTICE.md) y [CITATION.cff](CITATION.cff). Las bases y recursos de terceros conservan su procedencia y condiciones. Cita las fuentes primarias junto con el software cuando se utilicen resultados electorales.
 
-La reserva no revoca autorizaciones válidamente otorgadas con anterioridad ni modifica las licencias aplicables a componentes de terceros. Las fuentes institucionales y los datos electorales mantienen su procedencia y condiciones propias. Consulte [NOTICE.md](NOTICE.md).
+Garbanzo Fallas, J. I. (2026). *Atlas Electoral de Costa Rica: 1953–2026* (Versión 1.0.0) [Software]. GitHub. https://github.com/juaniflls/atlas-electoral-costa-rica
 
-**Referencia sugerida del software:**
+## Catálogo visual
 
-Garbanzo Fallas, J. I. (2026). *Atlas Electoral de Costa Rica: 1953–2026* (Versión 38) [Software]. GitHub. https://github.com/juaniflls/atlas-electoral-costa-rica
-
-GitHub puede ofrecer la cita mediante [CITATION.cff](CITATION.cff). Para una cifra, una candidatura o una interpretación histórica, añadir la referencia de la fuente primaria pertinente; citar el software no reemplaza la atribución documental. Las incidencias deben describir sección, selección de filtros, resultado esperado y comportamiento observado para facilitar su reproducción.
-
+Consulta el [inventario de títulos, paneles y tablas](docs/CATALOGO_VISUAL.md) contrastado con las 22 secciones del Atlas.
