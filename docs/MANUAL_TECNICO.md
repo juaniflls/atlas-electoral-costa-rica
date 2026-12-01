@@ -1,5 +1,7 @@
 # Manual técnico del Atlas Electoral de Costa Rica
-**Distribución 1.0.0 · guía de mantenimiento**
+**Arquitectura, contratos y operación · 1.0.0**
+
+[Compilación](#contrato-de-compilación-del-cuaderno) · [Mapa de código](#mapa-de-mantenimiento-del-código) · [Datos y claves](#contratos-de-claves-y-campos) · [SQL y Python](#explorador-sql-y-python) · [Despliegue](#publicación-y-recuperación)
 
 ## Arquitectura y responsabilidades
 
@@ -33,17 +35,17 @@ El orden de celdas es parte de la implementación. Varias capas refieren anclas 
 
 Mantenga las fuentes de trabajo en una ubicación autorizada. Antes de incorporar una fuente, registre nombre, procedencia, período, tamaño, SHA-256, hoja y cambio de esquema. Compare los catálogos y controles generados bajo `salidas/datos/` con los de la ejecución previa. Registre qué productos deben actualizarse si cambia una fórmula, color, identidad, denominador o esquema.
 
-La copia de descarga de Pages está en `publicacion/Atlas_Bases_Electorales_Publicas.zip`. El preparador lee el ZIP de trabajo y escribe un archivo público distinto. La base de candidaturas legislativas incluye una columna «Cédula» que se excluye de la descarga pública. «Identificación TSE» en los libros de papeletas identifica material documental. La detección automática cubre encabezados de identificación personal esperados y no sustituye revisar nuevos campos, hojas ocultas, comentarios, adjuntos, metadatos y valores. Revise también los archivos ya rastreados y el historial del repositorio por separado de la publicación Pages.
+El paquete de consulta de Pages está en `publicacion/Atlas_Bases_Electorales_Publicas.zip`. Valide el esquema del ZIP y del catálogo SQLite antes de desplegar. El Atlas usa identificadores internos para vincular candidaturas y trayectorias. El identificador documental de una papeleta pertenece al registro de la fuente.
 
 ## Regeneración local
 
-La descarga pública de GitHub Pages y el ZIP del repositorio contienen los nueve libros de consulta. La base íntegra de candidaturas legislativas se custodia por separado. Para reproducir la conciliación nominal que usa identificadores, instale esa fuente desde la custodia autorizada. Para inspeccionar o ensayar el flujo con la copia de consulta, extraiga solo el libro faltante, sin reemplazar otras fuentes:
+El ZIP público de consulta contiene los nueve libros de la distribución. Para ensayar la regeneración en una copia del repositorio, extraiga el libro de candidaturas legislativas de ese paquete. Para reproducir un corte específico, verifique antes la procedencia de cada insumo y las reglas de conciliación nominal documentadas para ese corte.
 
 ```bash
 unzip -n publicacion/Atlas_Bases_Electorales_Publicas.zip   Base_Final_Candidaturas_Diputaciones_1953-2026.xlsx
 ```
 
-El archivo de fuentes originales se puede generar y usar en la máquina de trabajo. Sus rutas conocidas se ignoran en Git. Verifique los resultados nominales cuando cambie el alcance de las fuentes.
+La regeneración local puede producir un ZIP de trabajo que se ignora en Git. La tarea de Pages valida y distribuye el paquete público de consulta.
 
 1. En la raíz del proyecto, cree un entorno Python 3.11 o 3.12 e instale `requirements-dev.txt`. Seleccione ese kernel en JupyterLab.
 2. Confirme que los nueve libros y `recursos/` correspondan al corte analítico. Los archivos temporales `~$…` de Office se excluyen de la resolución; los duplicados reales requieren seleccionar una sola fuente válida.
@@ -167,3 +169,83 @@ El runtime solicita el motor al ejecutar. `connect()` abre un canal vía `Messag
 3. Verifique los encabezados y tipos de las dos tablas ancla de la consola, una consulta por nivel y ronda, una unión y una exportación. Compare los conteos con el CSV correspondiente.
 4. Confirme los enlaces públicos y el estado de Actions. Registre el hash de commit, la etiqueta, el corte de las fuentes, el resultado de la prueba de despliegue y el commit anterior verificado que serviría para restaurar.
 5. Publique la edición con un resumen funcional y un enlace estable a Pages una vez aprobado el contenido de la etiqueta.
+
+## Mapa de mantenimiento del código
+
+El punto de entrada reproducible es [Atlas_Electoral_Generador.ipynb](../Atlas_Electoral_Generador.ipynb). La instantánea auditada contiene 129 celdas, 63 de código. Use los nombres de función para localizar bloques entre ediciones. El cuaderno puede extraer recursos incorporados cuando faltan y conserva los archivos preexistentes. Una copia de trabajo con recursos de otro corte puede producir mezclas. Prepare cada regeneración en un directorio limpio y revise el manifiesto de los recursos conservados.
+
+| Capa | Archivos | Responsabilidad |
+| --- | --- | --- |
+| Lectura y conciliación | `atlas_pipeline.py`, `atlas_fastxlsx.py`, `conciliar_resultados.py` | Normalización de hojas, lectura de Excel y conciliación de indicadores. El agregador consume resultados y totales con granos distintos. |
+| Geografía y jerarquías | `atlas_territorio.py`, `atlas_datos_territoriales.py`, `atlas_geography.py`, `atlas_integracion.py`, `integrar_territorios.py`, `costaricaprovincias.geojson` | Niveles, claves territoriales, métricas, liderazgos y geometría. El código puente genera e integra los recursos que consumen los visores. |
+| Historia electoral y partidos | `atlas_historico.py`, `atlas_historico_v14.py`, `atlas_estudio_partidos.py`, `atlas_figuras_partidos.py`, `atlas_partidos_territorio.js` | Series, clasificación por arena y cobertura, apoyo territorial, resúmenes y transiciones. Los perfiles combinan los datos derivados con las divisas y paletas de `recursos/`. |
+| Eventos y trayectorias | `atlas_outcomes.py`, `atlas_trayectorias.js`, bloque `_identity_*` del cuaderno | Eventos, enlaces persona–elección, recurrencia, movimientos, puentes de carrera y resultados. Mantenga la procedencia nominal antes de combinar eventos. |
+| Plantilla y vistas | `atlas_template.html`, `atlas_final.js`, `atlas_integracion_territorial.js`, `atlas_interfaz_base.js`, `atlas_interfaz.js`, `atlas_exploracion.js`, `atlas_explorador_territorial.js` y sus estilos | Registro de vistas, tablas, figuras, filtros, consulta territorial y selección. La plantilla inyecta `atlas-data`; las extensiones enriquecen o reemplazan bloques. |
+| Navegación y presentación | `atlas_navegacion.js`, `atlas_presentacion.js`, `atlas_presentacion.css`, `build_atlas_interface` y `patch_workspaces` | Menú, vista inicial, guía, búsqueda, saltos, pestañas, apertura y retorno en modo dividido. |
+| Puntos de integración | `publicar_interfaz.py`, `construir_interfaz.py`, `completar_interfaz.py`, `publicar_aplicacion.py`, `atlas_enhancements.py` | Ensamblados intermedios y anclas que se consumen en celdas posteriores. Para publicar la edición vigente use el cierre del cuaderno y el preparador de Pages. |
+| Compatibilidad técnica | `atlas_v3.js`, `atlas_v12.js`, `atlas_v14.js`, `atlas_v22_public.js/.css`, `atlas_v23_4_territorio.js`, `atlas_visual_extensions.js`, `atlas_territorio.js/.css` | Capas conservadas por el generador. Revise referencias transitivas y anclas del HTML antes de retirar un nombre interno. |
+| Consulta programable | `build_atlas_console_database`, `ATLAS_CONSOLE_JS`, `ATLAS_WORKER_BRIDGE`, `ATLAS_WORKER_JS` y `ATLAS_CONSOLE_PYTHON` | Catálogo, normalización de esquemas, base SQLite, mensajería, ejecución local, descargas y transferencia al Visualizador. |
+| Productos públicos | `index.html`, `publicacion/`, `scripts/preparar_pages.py` y `.github/workflows/pages.yml` | Salida versionada, ZIP de consulta, preparación y publicación de los archivos servidos. |
+| Material de referencia | `docs/`, `assets/screenshots/`, `assets/branding/`, `scripts/generar_portada.py`, `CITATION.cff`, `LICENSE`, `NOTICE.md` | Catálogo, capturas, portada real, licenciamiento y cita. Las capturas representan estados de la aplicación y pueden envejecer sin que cambie el cálculo. |
+
+`recursos/*.txt` incluye fragmentos consumidos por los ensambladores y material de presentación. Identifique los puntos de entrada y sus consumidores antes de renombrar un fragmento. Los documentos históricos en `recursos/` sirven para trazabilidad de decisiones; el manual y el cuaderno vigente orientan la operación.
+
+### Rutas de interfaz y tablas de referencia
+
+| Vista | Clave de navegación | Tablas o recursos que permiten verificarla |
+| --- | --- | --- |
+| Inicio y guía | `intro` | Plantilla, navegación y presentación. Ruta de inicio sin filtros de serie. |
+| Panorama | `panorama` | `metricas`, oferta de partidos y recurrencia nominal. |
+| Participación | `participacion` | `totales`, `metricas`, `territorio_metricas` y cobertura presidencial. |
+| Competencia | `competencia` | `metricas`, `votos` y resultado presidencial definitivo. |
+| Presidencia / diputaciones | `dualidad` | `panel`, `votos` y `territorio_quiebre`. |
+| Padrón y escaños | `representacion` | `representacion_territorial`, `totales` y `escanos`. |
+| Votos y escaños | `representacion_voto` | `votos`, `escanos`, `metricas` y `oferta_partidos`. |
+| Presidencia y Asamblea | `gobierno` | `presidencia_asamblea`, `camara_electa`, `ejecutivo_electo`, `formulas` y resultados territoriales. |
+| Partidos y territorio | `partidos` | `alcance_partidos`, `historia_partidos`, `territorio_liderazgos` y composición de diputaciones. |
+| Candidaturas | `candidaturas` | `candidaturas`, `eventos` y `resultados_candidaturas`. |
+| Sexo y representación | `genero` | `composicion_sexo`, `genero_renovacion`, candidaturas, fórmulas y electos. |
+| Personas y trayectorias | `trayectorias` | `eventos`, `movimientos` y `puentes_cargos`. |
+| Explorador de personas | `credenciales` | `personas`, `eventos` y `conciliacion_nombres`. |
+| Fórmulas presidenciales | `formulas` | `formulas` y `ejecutivo_electo`. |
+| Apellidos | `apellidos` | Campos `apellido1` y `apellido2` de eventos y candidaturas. |
+| Diseño de papeletas | `papeletas` | `papeletas`, `diseno_papeletas_presidenciales` y métricas electorales. |
+| Nombres y cancelaciones | `cancelaciones` | `cancelados`, `reutilizacion_nombres` y `coincidencias_registrales`. |
+| Perfiles de partidos | `perfiles` | `historia_partidos`, cobertura, resultados, candidaturas, divisas y paleta. |
+| Mapas provinciales | `mapas` | GeoJSON provincial, `territorio_metricas`, votos y representación. |
+| Éxito electoral | `outcomes` | `resultados_candidaturas`, `resultados_personas`, `transiciones_resultados`, `antecedentes_cargos_electos` y `puentes_cargos`. |
+| Explorador de datos | `datos` | Payload del Centro de datos y base SQLite con tablas fuente y derivadas. |
+| Visualizador de datos | `laboratorio` | Resultado de consola o conjunto del análisis activo, según el panel. |
+| Metodología y fuentes | `metodo` | Cobertura, manifiestos y notas integradas. |
+
+Los archivos de `salidas/datos/` permiten auditar cifras. El navegador consume objetos compactados y extensiones que se ensamblan durante la compilación. Si cambia un CSV, revalide también el JSON que usa la vista y el SQLite que distribuye la consola.
+
+### Contratos de claves y campos
+
+| Contrato | Campos y criterios |
+| --- | --- |
+| Resultados por partido | `votos.csv` usa `anio, arena, ronda, provincia, partido` con `partido_fuente`, `votos`, `validos` y `porcentaje`. Filtre una arena y ámbito coherentes al sumar. Conserve el valor original si se concilia una denominación. |
+| Totales y métricas | `totales.csv` y `metricas.csv` usan `anio, arena, ronda, provincia` y `ambito`. Distinga `padron`, `emitidos` y `abstenciones` analíticos de sus campos `*_fuente`. Recalcule porcentajes desde el numerador y denominador del ámbito solicitado. |
+| Granularidad territorial | `territorio_metricas.csv` usa `year, arena, level, key` y medidas como `padron_analitico`, `abst_pct` y `emip_pct`. Las claves conservan forma textual. Conserve la jerarquía y el ámbito al integrar cantones o distritos. |
+| Escaños | `escanos.csv` separa `anio, provincia, partido, escanos`. Contraste conteos con el registro de la cámara electa antes de derivar totales nacionales. |
+| Eventos y personas | `id_evento` referencia una candidatura documentada. `id_persona` enlaza eventos compatibles bajo las reglas nominales. Mantenga las grafías fuente y el estado de conciliación. |
+| Transiciones | `transiciones_resultados.csv` identifica origen y destino con `id_origen`, `id_destino`, años, cargos y resultados. `movimientos.csv` indica la dimensión y sus extremos. Un flujo puede contar más de un evento por persona. |
+| Capas de auditoría | `manifest_fuentes.json` registra insumos. `control_integracion_territorial.json` corresponde al HTML intermedio de integración. `control_publicacion.json` proviene del cierre del cuaderno. Para saber qué se sirve, inspeccione el artefacto de Pages validado. |
+
+### Modificar una gráfica de forma verificable
+
+1. Busque el título en el [catálogo](CATALOGO_VISUAL.md) y ubique el módulo por su clave. Encuentre el constructor y el código que registra su estado y exportación.
+2. Trace el dato desde la figura hasta el conjunto que consume. Documente el grano, las llaves, el tratamiento de empates, el período y los campos que pasan a rango/cursor/leyenda.
+3. Si modifica el cálculo, compare el conjunto nuevo con el anterior antes de regenerar. Incluya elecciones de control, ausencia de dato, un cero observado y un cambio de ámbito. Registre el impacto en las cifras.
+4. Si cambia un constructor Plotly, revise la serie, los trazos, el eje, la escala, la leyenda y el CSV. Para una matriz HTML o SVG propio, pruebe las dimensiones, los totales, el cursor y la exportación por su mecanismo específico.
+5. Ejecute el flujo global y pruebe la figura abierta, enfocada y en vista dividida. Pruebe actualizar el filtro y retornar. Actualice la entrada del catálogo si cambia el nombre, la lectura o el selector.
+
+### Auditoría reproducible del sitio preparado
+
+```bash
+python -m compileall -q scripts recursos
+python scripts/preparar_pages.py --salida _site
+python -m http.server 8000 --directory _site
+```
+
+Use una salida vacía por ejecución. Abra Inicio y recorra las 22 secciones desde la barra. Controle la consola del navegador y pruebe las variantes de indicadores, escalas, rondas y métodos. Compare las descargas bajo el prefijo del repositorio. La revisión de una página corriendo y una ejecución de todo el cuaderno son pruebas distintas. Para la evidencia de mantenimiento registre el entorno, la revisión de Git, el hash de fuentes, las pantallas cubiertas y los casos pendientes.

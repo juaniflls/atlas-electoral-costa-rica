@@ -1,22 +1,37 @@
-# Atlas Electoral de Costa Rica
+<h1 align="center">Atlas Electoral de Costa Rica</h1>
 
-**Resultados, representación y trayectorias electorales · 1953–2026**
-
-El Atlas reúne 19 elecciones, las siete provincias, nueve bases y 22 secciones. Permite seguir una serie histórica, consultar el escrutinio de una elección, comparar dos vistas y llevar los registros detrás de una gráfica a SQL o Python.
-
-<p align="center"><img src="assets/branding/atlas-electoral.png" alt="Atlas Electoral y comparación de indicadores en vista dividida" width="100%"></p>
+<p align="center"><strong>Resultados, representación y trayectorias electorales · 1953–2026</strong></p>
 
 <p align="center">
-  <a href="https://juaniflls.github.io/atlas-electoral-costa-rica/"><img src="assets/branding/enlaces/atlas.png" alt="Abrir aplicación" width="177"></a>
-  <a href="docs/MANUAL_TECNICO.md"><img src="assets/branding/enlaces/manual.png" alt="Manual técnico" width="177"></a>
-  <a href="Atlas_Electoral_Generador.ipynb"><img src="assets/branding/enlaces/cuaderno.png" alt="Cuaderno generador" width="177"></a>
-  <br>
-  <a href="docs/CATALOGO_VISUAL.md"><img src="assets/branding/enlaces/catalogo.png" alt="Catálogo visual" width="177"></a>
-  <a href="https://www.linkedin.com/in/juan-ignacio-garbanzo-fallas-34ba65219"><img src="assets/branding/enlaces/linkedin.png" alt="LinkedIn" width="177"></a>
-  <a href="https://github.com/juaniflls"><img src="assets/branding/enlaces/github.png" alt="GitHub" width="177"></a>
+  <a href="https://juaniflls.github.io/atlas-electoral-costa-rica/"><strong>Abrir el Atlas</strong></a> ·
+  <a href="docs/CATALOGO_VISUAL.md">Catálogo de gráficas</a> ·
+  <a href="docs/MANUAL_TECNICO.md">Manual técnico</a> ·
+  <a href="Atlas_Electoral_Generador.ipynb">Cuaderno</a>
 </p>
 
-**19 elecciones · 7 provincias · 9 bases · 22 secciones · 37 capturas**
+<p align="center">
+  <a href="https://github.com/juaniflls/atlas-electoral-costa-rica/releases/tag/v1.0.0"><img src="assets/branding/insignias/version.png" alt="Versión 1.0.0" height="20"></a>
+  <a href="#cobertura-y-fuentes"><img src="assets/branding/insignias/cobertura.png" alt="Cobertura 1953–2026" height="20"></a>
+  <a href="#cobertura-y-fuentes"><img src="assets/branding/insignias/datos.png" alt="Datos 9 bases" height="20"></a>
+  <a href="#20--explorador-de-datos"><img src="assets/branding/insignias/tecnologia.png" alt="Análisis Python + SQL" height="20"></a>
+  <a href="LICENSE"><img src="assets/branding/insignias/licencia.png" alt="Licencia Propietaria" height="20"></a>
+</p>
+
+<p align="center"><img src="assets/branding/atlas-electoral.png" alt="Portada del Atlas Electoral y dos paneles en vista dividida" width="100%"></p>
+
+## El Atlas
+
+El Atlas integra **19 elecciones, 7 provincias, 9 bases y 22 secciones** para consultar resultados de Presidencia y Diputaciones. Permite comparar territorios y elecciones, seguir trayectorias electorales, contrastar dos consultas en vista dividida y reproducir extracciones con SQL y Python.
+
+Desarrollado por **Juan Ignacio Garbanzo Fallas** en el marco de la Práctica Profesional de Ciencias Políticas en el IFED–TSE. [LinkedIn](https://www.linkedin.com/in/juan-ignacio-garbanzo-fallas-34ba65219) · [GitHub](https://github.com/juaniflls)
+
+### Vistas del Atlas
+
+| Escrutinio provincial | Trayectorias legislativas | Visualizador de datos |
+| :---: | :---: | :---: |
+| [![Mapa provincial de resultados](assets/screenshots/09-07-mapa-presidencial-provincial-y-voto-en-el-exterior.webp)](assets/screenshots/09-07-mapa-presidencial-provincial-y-voto-en-el-exterior.webp) | [![Flujo de candidaturas entre provincias](assets/screenshots/15-11-movimientos-de-candidaturas-entre-provincias.webp)](assets/screenshots/15-11-movimientos-de-candidaturas-entre-provincias.webp) | [![Análisis de componentes principales](assets/screenshots/33-21-analisis-de-componentes-principales.webp)](assets/screenshots/33-21-analisis-de-componentes-principales.webp) |
+
+## Módulos
 
 | Módulo | Contenido |
 | --- | --- |
@@ -27,7 +42,6 @@ El Atlas reúne 19 elecciones, las siete provincias, nueve bases y 22 secciones.
 
 [Guía integrada y vista dividida](#guía-integrada-y-vista-dividida) · [Recorrido por las 22 secciones](#recorrido-completo) · [Definiciones](#definiciones-y-lectura-responsable) · [Publicación](#reproducción-local-y-publicación) · [Licencia y cita](#licencia-y-cita)
 
-Desarrollado por **Juan Ignacio Garbanzo Fallas** en el marco de la Práctica Profesional de Ciencias Políticas en el IFED–TSE.
 
 ## Cobertura y fuentes
 
@@ -47,7 +61,7 @@ Las segundas rondas presidenciales son una población específica de consulta. N
 | Partidos políticos | `Base_Final_Partidos_Politicos_1953-2026.xlsx` | Denominaciones y atributos partidarios documentados. |
 | Registros de cancelación | `Base_partidos_cancelados.xlsx` | Denominaciones, fechas e intervalos registrales y coincidencias para revisión. |
 
-Los Excel originales se conservan en su custodia de trabajo. La distribución pública usa la copia de consulta con los campos de identificación personal excluidos. El manifiesto de fuentes generado registra el nombre, tamaño y SHA-256 de cada uno. La geometría provincial y las divisas de referencia se conservan en `recursos/`; no constituyen una base adicional de resultados electorales. Los nombres de archivo se resuelven mediante las rutinas de compatibilidad del notebook: no es necesario renombrar las fuentes manualmente para cada módulo histórico.
+Los nueve libros de consulta están disponibles en el [Explorador de datos](#20--explorador-de-datos). El manifiesto del generador registra nombre, tamaño y SHA-256 de los insumos utilizados. La geometría provincial y las divisas de referencia se conservan en `recursos/`; no constituyen una base adicional de resultados electorales. Los nombres de archivo se resuelven mediante las rutinas de compatibilidad del notebook: no es necesario renombrar las fuentes manualmente para cada módulo histórico.
 
 ## Cómo se recorre el Atlas
 
@@ -101,7 +115,7 @@ No todos los textos impresos son un enlace ni todas las capas visuales tienen el
 
 ## Recorrido completo
 
-Las tablas describen los controles y las familias de visualizaciones por sección. El [catálogo visual](docs/CATALOGO_VISUAL.md) recoge los títulos observados en la interfaz. Las 37 capturas se abren al desplegar cada galería.
+Las tablas describen los controles y las familias de visualizaciones por sección. El [catálogo de gráficas](docs/CATALOGO_VISUAL.md) identifica las figuras por sección, tipo de visualización y variantes de sus controles. La galería conserva las 37 capturas separadas por sección.
 
 ### 00 · Inicio y guía de uso
 
@@ -763,7 +777,7 @@ python -m pip install -r requirements-dev.txt
 python -m jupyterlab Atlas_Electoral_Generador.ipynb
 ```
 
-Ejecuta las celdas en orden con los nueve libros y `recursos/`. La base legislativa de candidaturas para consulta se recupera del [ZIP público](https://juaniflls.github.io/atlas-electoral-costa-rica/salidas/Atlas_Bases_Electorales_Publicas.zip). Para reproducir la conciliación nominal que utiliza identificadores, incorpora el insumo íntegro desde su custodia autorizada. El cuaderno escribe `index.html` en la raíz y los derivados bajo `salidas/`. Consulta la aplicación por HTTP al comprobar la vista dividida y las descargas. Los datos principales, Plotly y SQL están incorporados. El primer uso de Python en el Explorador carga Pyodide y pandas por internet.
+Ejecuta las celdas en orden con los nueve libros y `recursos/`. La base legislativa de candidaturas para consulta se recupera del [ZIP público](https://juaniflls.github.io/atlas-electoral-costa-rica/salidas/Atlas_Bases_Electorales_Publicas.zip). Para reproducir el corte publicado, comprueba las fuentes y la conciliación nominal según el [manual técnico](docs/MANUAL_TECNICO.md#regeneración-local). El cuaderno escribe `index.html` en la raíz y los derivados bajo `salidas/`. Consulta la aplicación por HTTP al comprobar la vista dividida y las descargas. Los datos principales, Plotly y SQL están incorporados. El primer uso de Python en el Explorador carga Pyodide y pandas por internet.
 
 | Ruta | Función |
 | --- | --- |

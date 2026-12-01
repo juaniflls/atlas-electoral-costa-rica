@@ -1,450 +1,379 @@
-# Inventario de secciones y vistas
+# Catálogo de gráficas del Atlas Electoral
 
-Títulos visibles registrados en la aplicación preparada para Pages. Incluye encabezados, figuras, matrices, tablas y paneles de consulta en su estado inicial. El recorrido del README documenta las variantes por selector, arena y nivel territorial.
+**Costa Rica · 1953–2026**
+
+[Abrir el Atlas](https://juaniflls.github.io/atlas-electoral-costa-rica/) · [README y 37 capturas](../README.md#recorrido-completo) · [Manual técnico](MANUAL_TECNICO.md)
+
+El catálogo identifica gráficas, mapas, diagramas y matrices con valor visual. Los títulos describen la variable o el propósito de la figura. En la aplicación los filtros añaden el año, el ámbito, la arena o la entidad seleccionada.
+
+## Índice
+
+[01 Panorama](#01--panorama) · [02 Participación](#02--participación) · [03 Competencia](#03--competencia) · [04 Presidencia / diputaciones](#04--presidencia--diputaciones) · [05 Padrón y escaños](#05--padrón-y-escaños) · [06 Votos y escaños](#06--votos-y-escaños)
+
+[07 Presidencia y Asamblea](#07--presidencia-y-asamblea) · [08 Partidos y territorio](#08--partidos-y-territorio) · [09 Candidaturas](#09--candidaturas) · [10 Sexo y representación](#10--sexo-y-representación) · [11 Personas y trayectorias](#11--personas-y-trayectorias)
+
+[12 Explorador de personas](#12--explorador-de-personas) · [13 Fórmulas presidenciales](#13--fórmulas-presidenciales) · [14 Apellidos](#14--apellidos) · [15 Diseño de papeletas](#15--diseño-de-papeletas) · [16 Nombres y cancelaciones](#16--nombres-y-cancelaciones) · [17 Perfiles de partidos](#17--perfiles-de-partidos) · [18 Mapas provinciales](#18--mapas-provinciales)
+
+[19 Éxito electoral](#19--éxito-electoral) · [20 Explorador de datos](#20--explorador-de-datos) · [21 Visualizador de datos](#21--visualizador-de-datos) · [22 Metodología y fuentes](#22--metodología-y-fuentes)
+
+## Lectura del catálogo
+
+El intervalo define las series y la elección de detalle activa las vistas de un solo proceso. Las leyendas y el cursor muestran las unidades de cada figura. El control de ampliación y las descargas aparecen cuando la visualización los admite. Consulta las notas de cada módulo para interpretar denominadores, coberturas y valores faltantes.
 
 ## 01 · Panorama
 
-- Panorama histórico
-- Abstencionismo (%)
-- Número efectivo de partidos
-- Mujeres: de la candidatura al escaño
-- Oferta partidaria y acceso a la Asamblea
-- Personas candidatas nuevas y recurrentes por elección
-- Peso de candidaturas recurrentes en cada elección
-- Renovación y recurrencia por elección
-- Organizaciones que recibieron votos · Presidencia y Asamblea
+[Descripción, interacciones y capturas en el README](../README.md#01--panorama)
+
+**Controles.** Período, territorio y elección de detalle.
+
+| Gráfica o visualización | Formato | Variante o lectura |
+| --- | --- | --- |
+| Abstencionismo (%) | Serie / puntos | Vista principal |
+| Número efectivo de partidos | Serie / puntos | Vista principal |
+| Mujeres: de la candidatura al escaño | Serie / puntos | Vista principal |
+| Oferta partidaria y acceso a la Asamblea | Serie / puntos | Vista principal |
+| Personas candidatas nuevas y recurrentes por elección | Barras | Vista principal |
+| Peso de candidaturas recurrentes en cada elección | Serie / puntos | Vista principal |
+| Organizaciones que recibieron votos · Presidencia y Asamblea | Serie / puntos | Vista principal |
 
 ## 02 · Participación
 
-- Participación y abstencionismo
-- Participación electoral · territorios y tendencias
-- Abstencionismo (%) · Diputaciones · Cantones
-- Abstencionismo (%)
-- Valores provinciales y nacional · Abstencionismo (%) · Legislativa
-- Ranking provincial · Legislativa · abstencionismo · Global
-- Composición del padrón · Legislativa
-- Valores provinciales y nacional · Abstencionismo (%) · Presidencial
-- Ranking provincial · Presidencial · abstencionismo · Global
-- Composición del padrón · Presidencial
+[Descripción, interacciones y capturas en el README](../README.md#02--participación)
+
+**Controles.** Arena, primera/segunda ronda presidencial, nivel territorial, indicador, orden y cobertura del voto exterior.
+
+| Gráfica o visualización | Formato | Variante o lectura |
+| --- | --- | --- |
+| Abstencionismo (%) | Serie / puntos | Vista principal |
+| Valores provinciales y nacional · Abstencionismo (%) · Legislativa | Matriz térmica | Vista principal |
+| Ranking provincial · Legislativa · abstencionismo · Global | Matriz térmica | Vista principal |
+| Composición del padrón · Legislativa | Barras | Vista principal |
+| Valores provinciales y nacional · Abstencionismo (%) · Presidencial | Matriz térmica | Vista principal |
+| Ranking provincial · Presidencial · abstencionismo · Global | Matriz térmica | Vista principal |
+| Composición del padrón · Presidencial | Barras | Vista principal |
+| Diez primeros territorios de cada elección | Tabla visual | Orden ascendente o descendente por indicador. |
+| Matriz territorial completa | Matriz histórica | Provincias, cantones o distritos en el intervalo. |
+| Primer territorio por elección | Tabla visual | Primer valor documentado para cada elección. |
+| Ranking de una elección | Ranking | Orden de territorios para la elección de detalle. |
+| Segunda ronda presidencial | Series y matrices | Limitada a procesos donde hubo segunda ronda. |
 
 ## 03 · Competencia
 
-- Competencia y sistema de partidos
-- Número efectivo de partidos
-- Valores nacionales por elección y arena
+[Descripción, interacciones y capturas en el README](../README.md#03--competencia)
+
+**Controles.** NEP, concentración del primero o los dos primeros, margen, volatilidad nominal y voto presidencial/legislativo del partido presidencial electo.
+
+| Gráfica o visualización | Formato | Variante o lectura |
+| --- | --- | --- |
+| Número efectivo de partidos | Serie / puntos | Vista principal |
+| Concentración del primero (%) | Serie / puntos | Indicador. |
+| Concentración de los dos primeros (%) | Serie / puntos | Indicador. |
+| Margen entre primero y segundo (pp) | Serie / puntos | Indicador. |
+| Volatilidad nominal (pp) | Serie / puntos | Indicador. |
+| Voto presidencial y legislativo del partido ganador de la Presidencia | Serie / puntos | Indicador. |
 
 ## 04 · Presidencia / diputaciones
 
-- Presidencia y diputaciones
-- Brecha presidencial − legislativa por partido
-- La brecha a lo largo del tiempo
-- Apoyo presidencial frente a legislativo
-- Divergencia entre distribuciones completas
-- Datos de la selección
-- Voto legislativo provincial · Liberación Nacional
-- Voto provincial del partido
-- Lectura textual de la brecha en la elección de detalle
-- Diferencia agregada entre voto presidencial y legislativo · 1953–2026
-- Quiebre del voto · distancia presidencial–legislativa por provincia y elección
-- Ranking provincial del quiebre del voto · último campo: promedio global
-- Provincias con mayor quiebre agregado · elección 2026
-- Ranking del quiebre agregado por provincia y elección
-- Ranking global provincial · promedio de divergencia
+[Descripción, interacciones y capturas en el README](../README.md#04--presidencia--diputaciones)
+
+**Controles.** Partido y período. La brecha firmada y la distancia agregada tienen unidades distintas.
+
+| Gráfica o visualización | Formato | Variante o lectura |
+| --- | --- | --- |
+| Brecha presidencial − legislativa por partido | Barras | Vista principal |
+| La brecha a lo largo del tiempo | Serie / puntos | Vista principal |
+| Apoyo presidencial frente a legislativo | Serie / puntos | Vista principal |
+| Divergencia entre distribuciones completas | Serie / puntos | Vista principal |
+| Voto legislativo provincial del partido seleccionado | Serie / puntos | Vista principal |
+| Diferencia agregada entre voto presidencial y legislativo | Serie / puntos | Vista principal |
+| Quiebre del voto · distancia presidencial–legislativa por provincia y elección | Matriz térmica | Vista principal |
+| Ranking provincial del quiebre del voto · último campo: promedio global | Matriz térmica | Vista principal |
+| Provincias con mayor quiebre agregado · elección elección de detalle | Barras | Vista principal |
+| Ranking del quiebre agregado por provincia y elección | Matriz de posiciones | Orden local por proceso. |
+| Ranking global provincial del promedio de divergencia | Ranking | Promedio del período seleccionado. |
 
 ## 05 · Padrón y escaños
 
-- Votos y escaños
-- Evolución del indicador territorial
-- Años y provincias con cambio de asignación de escaños
-- Periodos de estabilidad de la asignación provincial
-- Sobre/subrepresentación relativa al padrón · elección de detalle
-- Peso en padrón frente a peso en escaños
-- Historia de la brecha escaños–padrón por provincia
-- Ranking provincial en la elección de detalle
-- Detalle provincial auditable
-- Magnitud legislativa provincial
-- Distribución de escaños representada
-- Ranking provincial histórico de representación relativa al padrón
-- Ranking de representación relativa al padrón · cada elección
-- Ranking global · media de brechas en pp
+[Descripción, interacciones y capturas en el README](../README.md#05--padrón-y-escaños)
+
+**Controles.** Provincia, serie y elección de detalle. Escaños, padrón y representación relativa.
+
+| Gráfica o visualización | Formato | Variante o lectura |
+| --- | --- | --- |
+| Evolución del indicador territorial | Serie temporal | Vista principal |
+| Sobre/subrepresentación relativa al padrón · elección de detalle | Barras | Vista principal |
+| Peso en padrón frente a peso en escaños | Serie / puntos | Vista principal |
+| Historia de la brecha escaños–padrón por provincia | Matriz térmica | Vista principal |
+| Ranking provincial en la elección de detalle | Barras | Vista principal |
+| Magnitud legislativa provincial | Serie / puntos | Vista principal |
+| Ranking provincial histórico de representación relativa al padrón | Matriz térmica | Vista principal |
+| Ranking de representación relativa al padrón por elección | Matriz de posiciones | El último campo resume el período. |
+| Ranking global de la media de brechas | Ranking | Media de diferencias firmadas, en puntos porcentuales. |
 
 ## 06 · Votos y escaños
 
-- Votos y escaños
-- Voto válido destinado a partidos sin diputaciones
-- Evolución del voto válido por acceso a diputaciones (%)
-- Líder de votos legislativos · votos frente a escaños
-- Líder legislativo · votos y representación parlamentaria
-- Partido presidencial electo · voto legislativo y bancada
-- Presidencia electa · partido, votos legislativos y bancada
-- Voto válido a partidos sin diputaciones · ambas arenas
-- Oferta partidaria y acceso a diputaciones · Legislativa
+[Descripción, interacciones y capturas en el README](../README.md#06--votos-y-escaños)
+
+**Controles.** Arena de voto, arena de oferta partidaria, período y elección de detalle.
+
+| Gráfica o visualización | Formato | Variante o lectura |
+| --- | --- | --- |
+| Voto válido destinado a partidos sin diputaciones | Serie / puntos | Vista principal |
+| Líder de votos legislativos · votos frente a escaños | Barras | Vista principal |
+| Partido presidencial electo · voto legislativo y bancada | Barras | Vista principal |
+| Voto válido a partidos sin diputaciones · ambas arenas | Serie / puntos | Vista principal |
+| Oferta partidaria y acceso a diputaciones · Legislativa | Serie / puntos | Vista principal |
+| Voto válido legislativo a partidos sin diputaciones | Serie / puntos | Votos de la arena. |
+| Voto válido presidencial a partidos sin diputaciones | Serie / puntos | Votos de la arena. |
+| Oferta partidaria y acceso a diputaciones · Presidencial | Serie / puntos | Partidos observados en la arena. |
 
 ## 07 · Presidencia y Asamblea
 
-- Gobiernos y Asambleas por elección
-- Fórmula presidencial electa
-- Asamblea Legislativa · 2026 · composición por partido
-- Mapa electoral provincial · 2026
-- Resultados presidenciales por provincia
-- Resultados legislativos por provincia
-- Composición partidaria de la Asamblea
-- Cámara por provincia
-- San José · 18
-- Alajuela · 12
-- Cartago · 6
-- Heredia · 5
-- Guanacaste · 5
-- Puntarenas · 6
-- Limón · 5
-- Registro completo de la Asamblea
-- Personas de la fórmula presidencial electa
-- Presidencia, mayor voto legislativo y primera bancada
-- Escaños provinciales del partido presidencial
-- Bancada presidencial por provincia
-- Diputaciones electas · arena presidencial y legislativa
-- Resultados electorales · Atlas de Costa Rica
-- Presidencia · 2026 · Primera ronda · País Costa Rica
-- Mapa provincial · Presidencia · 2026 · Primera ronda
-- Voto en el exterior
-- Votos por organización política
-- Resultados por territorio y organización política
-- Comparador de voto por partido · una vista cartográfica
-- Brecha presidencial − legislativa
-- Tendencia electoral del partido · 1953–2026
-- Composición provincial de la Asamblea · por partido
-- Participación y escrutinio · siete provincias
-- Primera fuerza provincial · 2026
-- Distribución del voto · Costa Rica · 2026
-- Desglose de resultados electorales
-- Presidencia · primera ronda · Costa Rica · 2026 · Provincias
-- Resultados · Presidencia · Costa Rica · 2026
-- Diputaciones electas · identificación nominal
+[Descripción, interacciones y capturas en el README](../README.md#07--presidencia-y-asamblea)
+
+**Controles.** Año, arena, ronda, ámbito, provincia, cantón, distrito, cantidades/porcentajes y cobertura exterior cuando corresponde.
+
+| Gráfica o visualización | Formato | Variante o lectura |
+| --- | --- | --- |
+| Resultados presidenciales por provincia | Mapa | Vista principal |
+| Resultados legislativos por provincia | Mapa | Vista principal |
+| Composición partidaria de la Asamblea | Barras | Vista principal |
+| Escaños provinciales del partido presidencial | Serie / puntos | Vista principal |
+| Diputaciones electas · arena presidencial y legislativa | Matriz térmica | Vista principal |
+| Mapa provincial · Presidencia · arena y ronda seleccionadas | Mapa | Vista principal |
+| Votos por organización política | Barras | Vista principal |
+| Composición provincial de la Asamblea · por partido | Serie / puntos | Vista principal |
+| Participación y escrutinio · siete provincias | Barras | Vista principal |
+| Primera fuerza provincial · elección de detalle | Mapa | Vista principal |
+| Distribución del voto · Costa Rica · elección de detalle | Barras | Vista principal |
+| Desglose de resultados electorales | Barras | Vista principal |
+| Hemiciclo de la Asamblea Legislativa | Hemiciclo | Cada punto representa una diputación electa. Selección por bancada y reproducción de la serie histórica. |
+| Resultados por territorio y organización política | Matriz de resultados | Desglose provincial, cantonal o distrital según el ámbito. |
 
 ## 08 · Partidos y territorio
 
-- Partidos y territorio
-- Cobertura efectiva de candidaturas
-- Permanencia nominal dentro del intervalo
-- Palabras en los nombres partidarios
-- Cómo participa la oferta partidaria
-- Cambios entre participación presidencial y alcance legislativo
-- Frecuencia histórica de resultados nacionales
-- Frecuencias nacionales por denominación partidaria
-- Liderazgos provinciales y territoriales
-- Resultado definitivo por arena
-- Resultado definitivo por arena · Costa Rica
-- Partido con más provincias encabezados
-- Predominio en provincias · Costa Rica
-- Votación nacional y predominio en provincias
-- Votación frente a provincias · Costa Rica
-- Composición de los primeros lugares electorales
-- Victorias presidenciales y primeros lugares legislativos
-- Composición por provincia
-- Composición por partido y elección
-- Bastiones y concentración del voto
-- ¿Dónde se concentra el apoyo?
-- Matriz de competencia territorial
-- Continuidad, alternancia e interrupciones
-- ¿Dónde persiste la fortaleza?
-- Quiénes encabezaron cada territorio
-- Primeros lugares a lo largo de la historia
-- Composición histórica de liderazgos provinciales · Legislativa · 1953–2026
-- Liderazgos provinciales y referencia de los colores
-- Composición porcentual de la oferta partidaria por arena
-- Oferta por arena · recuentos y proporciones (%)
-- Historial territorial de primer lugar · datos auditables
-- Arena electoral · Candidaturas a diputaciones
-- Evolución histórica de partidos · comparación configurable por elección
-- Trayectorias y participaciones de partidos
-- Composición del flujo · origen frente a destino
-- Arena electoral · presidencial ↔ legislativa · rutas partidarias
-- Rutas observadas y porcentajes por origen y destino · CSV
+[Descripción, interacciones y capturas en el README](../README.md#08--partidos-y-territorio)
+
+**Controles.** Arena, criterio presidencial, escala, elección, partido, fortaleza o primer lugar y vista de transición. Permite alternar cantidades, porcentajes o ambos.
+
+| Gráfica o visualización | Formato | Variante o lectura |
+| --- | --- | --- |
+| Cobertura efectiva de candidaturas | Barras | Vista principal |
+| Palabras en los nombres partidarios | Barras | Vista principal |
+| Cómo participa la oferta partidaria | Barras | Vista principal |
+| Frecuencia histórica de resultados nacionales | Barras | Vista principal |
+| Victorias presidenciales y primeros lugares legislativos | Barras | Vista principal |
+| Concentración territorial del apoyo | Barras | Vista principal |
+| Composición histórica de liderazgos provinciales · Legislativa | Barras | Vista principal |
+| Composición porcentual de la oferta partidaria por arena | Barras | Vista principal |
+| Arena electoral · Candidaturas a diputaciones | Matriz térmica | Vista principal |
+| Evolución histórica de partidos · comparación configurable por elección | Serie temporal | Vista principal |
+| Composición del flujo · origen frente a destino | Barras | Vista principal |
+| Arena electoral · presidencial ↔ legislativa · rutas partidarias | Flujo Sankey | Vista principal |
+| Matriz de Arena electoral · presidencial ↔ legislativa | Matriz térmica | Presentación. |
+| Matriz de Cobertura legislativa · uni ↔ multi ↔ nacional | Matriz térmica | Selector de transiciones |
+| Matriz desde participación solo legislativa · cobertura y destinos | Matriz térmica | Selector de transiciones |
+| Matriz desde participación presidencial y legislativa · cobertura y destinos | Matriz térmica | Selector de transiciones |
+| Trayectorias históricas de partidos · clasificación completa | Barras | Selector de transiciones |
+| Cobertura legislativa histórica de las identidades partidarias | Barras | Selector de transiciones |
+| Cobertura de partidos en la cohorte «Solo legislativa» | Barras | Selector de transiciones |
+| Cobertura de partidos en la cohorte «Presidencial y legislativa» | Barras | Selector de transiciones |
+| Diputaciones electas por arena del partido | Barras | Selector de transiciones |
+| Diputaciones electas por cobertura legislativa del partido | Barras | Selector de transiciones |
+| Diputaciones electas · solo legislativa | Barras | Selector de transiciones |
+| Diputaciones electas · presidencial y legislativa | Barras | Selector de transiciones |
+| Diputaciones electas · sin correspondencia de oferta | Barras | Selector de transiciones |
+| Composición de los partidos con participación electoral única | Barras | Selector de transiciones |
+| Matriz de partidos con participación electoral única | Matriz térmica | Selector de transiciones |
+| Cobertura legislativa · Candidaturas a diputaciones | Matriz térmica | Selector de cobertura |
+| Siete provincias y Costa Rica · Toda la participación legislativa · Candidaturas a diputaciones | Matriz térmica | Selector de cobertura |
+| Resultado definitivo por arena | Matriz histórica | Presidencia, Diputaciones o ambas según la escala. |
+| Partido con más unidades encabezadas | Matriz histórica | Comparación dentro del ámbito territorial seleccionado. |
+| Votación nacional y predominio en provincias | Matriz comparada | Voto directo y cantidad de provincias encabezadas son medidas distintas. |
+| Fortaleza relativa y primeros lugares | Matriz de bastiones | Concentra su lectura en la ventaja local, primeros lugares o todos los territorios. |
+| Persistencia y alternancia de primeros lugares | Matriz histórica | Orden por recurrencia o alternancia, con umbral de victorias. |
+| Composición por partido y elección | Cuadrícula de composición | Presidencia y Diputaciones con conteo y porcentaje de primeros lugares. |
+| Quiénes encabezaron cada territorio | Matriz histórica | Niveles nacional, provincial, cantonal y distrital según la consulta. |
 
 ## 09 · Candidaturas
 
-- Oferta de candidaturas
-- Consulta integrada de candidaturas
-- Evolución del tamaño de las listas
-- Posiciones de lista
-- Cobertura de puestos · todos los sexos y tipos
-- Candidaturas · elección de detalle
+[Descripción, interacciones y capturas en el README](../README.md#09--candidaturas)
+
+**Controles.** Año, cargo, sexo, partido, territorio, condición y resultado en las consultas aplicables.
+
+| Gráfica o visualización | Formato | Variante o lectura |
+| --- | --- | --- |
+| Evolución del tamaño de las listas | Serie temporal | Vista principal |
+| Posiciones de lista | Barras | Vista principal |
 
 ## 10 · Sexo y representación
 
-- Sexo y representación
-- Composición por sexo a través del tiempo · Diputación propietaria
-- Dentro de cada sexo: candidaturas electas y no electas
-- Tasa de elección por sexo · numeradores y denominadores
-- Registros de la población seleccionada
-- Composición por sexo entre candidaturas electas
-- Composición por sexo entre candidaturas no electas
+[Descripción, interacciones y capturas en el README](../README.md#10--sexo-y-representación)
+
+**Controles.** Población, partido, período y territorio. Los denominadores cambian entre composición y tasa de elección.
+
+| Gráfica o visualización | Formato | Variante o lectura |
+| --- | --- | --- |
+| Composición por sexo a través del tiempo | Barras | Vista principal |
+| Dentro de cada sexo: candidaturas electas y no electas | Barras | Vista principal |
+| Composición por sexo entre candidaturas electas | Barras | Vista principal |
+| Composición por sexo entre candidaturas no electas | Barras | Vista principal |
 
 ## 11 · Personas y trayectorias
 
-- Personas y trayectorias
-- Personas y recurrencia electoral
-- Walter Enrique Muñoz Cespedes
-- Experiencia electoral registrada
-- Movimientos entre participaciones · cargos
-- Movimientos entre cargos · registros de origen y destino
-- Movimientos entre participaciones · provincias
-- Matriz de movimientos provinciales · diputaciones
-- Personas y movimientos provinciales · diputaciones
-- Doble postulación · fórmula presidencial y diputación · evolución histórica
-- Composición de la doble postulación por cargo nacional
-- Doble postulación por provincia y elección · total Costa Rica
-- Concentración territorial de las dobles postulaciones
-- Éxito legislativo entre las dobles postulaciones · por provincia
-- Resultados de las postulaciones dobles · ambos cargos
-- Personas de la doble postulación seleccionada
-- Auditoría nominal · dobles postulaciones simultáneas
-- Dobles postulaciones · todos los casos por cargo y elección
-- Dobles postulaciones · diputaciones electas por cargo y elección
-- Personas de las matrices por cargo
-- Auditoría de dobles postulaciones con partidos distintos
-- Intentos hasta la primera elección observada
-- Historias completas de personas presentes en la selección
+[Descripción, interacciones y capturas en el README](../README.md#11--personas-y-trayectorias)
+
+**Controles.** Dimensión de transición, cargo, sexo, partido, resultado, territorio y período.
+
+| Gráfica o visualización | Formato | Variante o lectura |
+| --- | --- | --- |
+| Experiencia electoral registrada | Serie / puntos | Vista principal |
+| Movimientos entre participaciones · cargos | Flujo Sankey | Vista principal |
+| Movimientos entre participaciones · provincias | Flujo Sankey | Vista principal |
+| Matriz de movimientos provinciales · diputaciones | Matriz térmica | Vista principal |
+| Doble postulación · fórmula presidencial y diputación · evolución histórica | Serie temporal | Vista principal |
+| Composición de la doble postulación por cargo nacional | Barras | Vista principal |
+| Doble postulación por provincia y elección · total Costa Rica | Matriz térmica | Vista principal |
+| Concentración territorial de las dobles postulaciones | Barras | Vista principal |
+| Éxito legislativo entre las dobles postulaciones · por provincia | Barras | Vista principal |
+| Resultados de las postulaciones dobles · ambos cargos | Barras | Vista principal |
+| Dobles postulaciones · todos los casos por cargo y elección | Matriz térmica | Vista principal |
+| Dobles postulaciones · diputaciones electas por cargo y elección | Matriz térmica | Vista principal |
+| Intentos hasta la primera elección observada | Barras | Vista principal |
 
 ## 12 · Explorador de personas
 
-- Explorador de personas
-- Búsqueda avanzada
-- Aapukadora Srenes Aguiar
-- Historia electoral completa
-- Cronología visual de candidaturas y outcomes
-- Todas las candidaturas y el contexto de la carrera
+[Descripción, interacciones y capturas en el README](../README.md#12--explorador-de-personas)
+
+**Controles.** Persona seleccionada y filtros de búsqueda. El perfil conserva la cronología de sus eventos.
+
+| Gráfica o visualización | Formato | Variante o lectura |
+| --- | --- | --- |
+| Cronología visual de candidaturas y resultados | Serie temporal | Vista principal |
 
 ## 13 · Fórmulas presidenciales
 
-- Fórmulas presidenciales · archivo histórico
-- Fórmulas que compitieron en 2026
-- Pueblo Soberano
-- Agenda Ciudadana
-- Alianza Costa Rica Primero
-- Aquí Costa Rica Manda
-- Avanza
-- Centro Democratico y Social
-- De la Clase Trabajadora
-- Esperanza Nacional
-- Esperanza y Libertad
-- Frente Amplio
-- Integración Nacional
-- Justicia Social Costarricense
-- Liberación Nacional
-- Liberal Progresista
-- Nueva Generación
-- Nueva República
-- Progreso Social Democrático
-- Unidad Social Cristiana
-- Unidos Podemos
-- Unión Costarricense Democrática
-- Presidencias electas · recorrido histórico
-- Registro auditable de candidaturas de la elección
+[Descripción, interacciones y capturas en el README](../README.md#13--fórmulas-presidenciales)
+
+**Controles.** Elección de detalle.
+
+| Gráfica o visualización | Formato | Variante o lectura |
+| --- | --- | --- |
+| Presidencias electas a través de las elecciones | Cronología | Recorrido de las fórmulas electas por elección; la elección activa abre su registro. |
 
 ## 14 · Apellidos
 
-- Apellidos y coincidencias entre personas
-- Apellidos en la historia electoral
-- Coincidencias por personas distintas
+[Descripción, interacciones y capturas en el README](../README.md#14--apellidos)
+
+**Controles.** Población, período y tipo de coincidencia.
+
+| Gráfica o visualización | Formato | Variante o lectura |
+| --- | --- | --- |
+| Apellidos coincidentes | Barras | Vista principal |
+| Coincidencias por personas distintas | Ranking | Apellidos o pares, ordenados por personas nominales distintas. |
 
 ## 15 · Diseño de papeletas
 
-- Diseño e información de las papeletas
-- Evolución documental · Diputaciones · característica: Familia de diseño · 1953–2026
-- Características de las papeletas de Diputaciones · elección de detalle 2026
-- Votos no válidos / emitidos (%) según Familia de diseño · papeletas de Diputaciones · 1953–2026
+[Descripción, interacciones y capturas en el README](../README.md#15--diseño-de-papeletas)
+
+**Controles.** Arena, característica documental, indicador electoral, elección y ronda.
+
+| Gráfica o visualización | Formato | Variante o lectura |
+| --- | --- | --- |
+| Evolución documental por elección y ronda | Serie temporal | Vista principal |
+| Distribución del indicador por característica de diseño | Cajas | Vista principal |
 
 ## 16 · Nombres y cancelaciones
 
-- Nombres y cancelaciones partidarias
-- Cronología de nombres y cancelaciones · Todos
-- Denominaciones con múltiples registros · Todos
-- Registros cuyo intervalo comprende cada elección · Todos
-- Todos los registros históricos de la selección · trazabilidad
+[Descripción, interacciones y capturas en el README](../README.md#16--nombres-y-cancelaciones)
+
+**Controles.** Denominación, intervalo y cobertura registral.
+
+| Gráfica o visualización | Formato | Variante o lectura |
+| --- | --- | --- |
+| Cronología de nombres y cancelaciones | Serie temporal | Vista principal |
+| Denominaciones con múltiples registros | Barras | Vista principal |
+| Registros cuyo intervalo comprende cada elección | Serie / puntos | Vista principal |
 
 ## 17 · Perfiles de partidos
 
-- Perfiles de partidos
-- LIBERACION NACIONAL · 1953–2026
-- Explorar el partido en el Atlas
-- Dónde encabeza cantones y distritos
-- Candidaturas legislativas y diputaciones electas
-- Mujeres entre candidaturas y diputaciones electas
-- Kenia Maria Vasquez Angulo
-- Karen Tatiana Alfaro Jimenez
-- Pablo Jose Navarro Jimenez
-- Eder Francisco Hernandez Ulloa
-- Luis Carlos Muñoz Alfaro
-- Luis Fernando Delgado Duran
-- Lilliana Jimenez Barrientos
-- Victor Manuel Hidalgo Solis
-- Sandra Lisbeth Umaña Lopez
-- Rafael Angel Vargas Brenes
-- Diego Alejandro Ma Martinez
-- Andres Alberto Gonzalez Araya
-- Elbin Calvo Herra
-- Marie Paz Loria Vega
-- Luis Alejandro Villalobos Elizondo
-- Gabriel Mauricio Araya Barquero
-- Jorleny Patricia Sanchez Vega
-- Adriana Lopez Lopez
-- William Eduardo Arroyo Carvajal
-- Sidney Alejandro Elizondo Ross
-- Álvaro Roberto Ramos Chaves
-- Priscilla Adriana Zamora Sanchez
-- Isabella Reyes Barrantes
-- Diana Maria Murillo Murillo
-- Yoilen Andrea Mora Venegas
-- Valeria Leon Villalobos
-- Jesus Antonio Calderon Calderon
-- Jose Miguel Salas Diaz
-- Josue Rojas Carranza
-- Ana Sofia Garro Camacho
-- Verlioth Noelia Brenes Araya
-- Monica Maria Rojas Bertarioni
-- Angie Paola Morales Chinchilla
-- Norjelens Maria Lobo Vargas
-- Mario Esteban Jimenez Bogantes
-- Karol Vanessa Matamoros Montoya
-- Ronald Alberto Campos Villegas
-- Andrea Patricia Valverde Palavicini
-- Andres Ugalde Brenes
-- Maria Paula Ureña Corrales
-- Maria Virginia de los Angeles Quesada Fallas
-- Kendall Fabian Valverde Molina
-- Fernando Miguel Chavarria Quiros
-- Valentina Palacio Mora
-- Juan Pablo Poveda Chinchilla
-- Iztaru Alfaro Guerrero
-- Janice Patricia del Niño de Jesus Sandi Morales
-- Maria Teresita Diaz Segura
-- Emanuel Calderon Padilla
-- Marvin Venegas Melendez
-- Marco Aurelio Sandoval Sanchez
-- Juan Abel Beteta Ocampos
-- Angela Ileana Aguilar Vargas
-- Iris Cristina Arroyo Herrera
-- Xinia María Chaves Quirós
-- Lynford Bryham Bermudez
-- Jose Ignacio Murillo Soto
-- Juanita Calderon Bustamante
-- Mangell Mc Lean Villalobos
-- Isaias Gustavo Chavarria Alvarez
-- Salvador Padilla Villanueva
-- Andrea Sanchez Romero
-- Amelia Maria Carvajal Murillo
-- Viviana Montero Campos
-- Javier Eduardo Monge Matamoros
-- Jorge Mario Ardon Elizondo
-- Roy Manuel Adams Morales
-- Manuel Stif Masis Mathieu
-- Steven Manuel Villalobos Leon
-- Karen Segura Fernández
-- Adrian del Jesus Barrantes Aguilar
-- Karla Maria Rios Vargas
-- Marco Francisco Badilla Chavarria
-- Montserrat Ocampo Martinez
-- Alvaro Alonso Ramirez Bogantes
-- Yamilet Quesada Zuñiga
-- Jose Alejandro Garcia Mora
-- Sandra Juliette Herrera Morales
-- Apoyo electoral de la identidad seleccionada
-- Bancada a través del tiempo
-- Oferta y cobertura territorial observadas
-- Presencia entre ganadores nacionales
-- Candidaturas legislativas
-- Diputaciones electas
-- Fórmulas presidenciales · ámbito nacional
-- Resultados del partido
-- Apoyo legislativo provincial observado
-- Resumen territorial del apoyo legislativo
-- Personas electas a la Presidencia bajo esta denominación
-- LIBERACION NACIONAL
-- Trayectoria territorial documentada
-- Distribución histórica de la cobertura · LIBERACION NACIONAL
-- Cronología de cambios de clasificación · LIBERACION NACIONAL
-- Votación legislativa documentada · LIBERACION NACIONAL
-- Historia electoral de la identidad seleccionada · CSV
-- Historia legislativa de LIBERACION NACIONAL
-- Primeros lugares cantonales y distritales
+[Descripción, interacciones y capturas en el README](../README.md#17--perfiles-de-partidos)
+
+**Controles.** Partido, intervalo, arena y unidades cantonales o distritales para cobertura.
+
+| Gráfica o visualización | Formato | Variante o lectura |
+| --- | --- | --- |
+| Dónde encabeza cantones y distritos | Matriz térmica | Vista principal |
+| Candidaturas y escaños | Barras | Vista principal |
+| Representación por sexo | Serie / puntos | Vista principal |
+| Apoyo electoral de la identidad seleccionada | Serie / puntos | Vista principal |
+| Bancada a través del tiempo | Serie / puntos | Vista principal |
+| Apoyo legislativo provincial observado | Barras | Vista principal |
+| Distribución histórica de la cobertura | Barras | Vista principal |
+| Cronología de cambios de clasificación | Serie temporal | Vista principal |
+| Votación legislativa documentada | Barras | Vista principal |
+| Historia legislativa del partido | Serie / puntos | Vista principal |
 
 ## 18 · Mapas provinciales
 
-- Atlas provincial comparado
-- Cartografía provincial
-- Comparación de las siete provincias
-- Explorar San José
-- Evolución provincial
+[Descripción, interacciones y capturas en el README](../README.md#18--mapas-provinciales)
+
+**Controles.** Modo cartográfico, indicador, arena, provincia, elección de detalle y de referencia.
+
+| Gráfica o visualización | Formato | Variante o lectura |
+| --- | --- | --- |
+| Mapa provincial del indicador seleccionado | Mapa | Vista principal |
+| Ranking · elección de detalle · Participación (%) | Barras | Vista principal |
+| Evolución provincial · Participación (%) | Serie temporal | Vista principal |
 
 ## 19 · Éxito electoral
 
-- Éxito electoral y trayectorias
-- Electa o no electa dentro de cada cargo
-- Resultado por cargo · numerador y denominador
-- Tasa de elección por sexo
-- Qué ocurrió en la carrera de las candidaturas no electas
-- Contexto posterior y previo de las candidaturas no electas
-- Entre quienes repitieron: cuántos años electorales distintos disputaron
-- Ruta de todas las personas hasta su primera elección exitosa
-- Entre quienes sí resultaron electos: camino hasta la primera elección exitosa
-- Después de la primera victoria: cuántas veces volvieron a resultar electas
-- Persistencia y éxito de las carreras · datos de las gráficas
-- Flujos auditables entre una elección y la siguiente · Todas las candidaturas
-- Personas del flujo seleccionado
-- Resumen de flujos
-- Registros que sustentan el flujo seleccionado
-- Matriz de trayectorias entre cargos (incluye el mismo cargo en distintos años)
-- Resultados posteriores · Anterior: diputación (electa o no electa) → Posterior: presidencia (electa o no electa)
-- Resultados de las rutas filtradas por movilidad
-- Quiénes forman este puente de carrera
-- Pares de candidaturas que forman el puente
-- Cómo llegaban quienes resultaron electos en Presidencia
-- Cargos ganados anteriormente · quienes resultaron electos en Presidencia
-- Cargos disputados sin elección previa · quienes resultaron electos en Presidencia
-- Distribuciones de antecedentes · porcentajes y denominadores
-- Auditoría de antecedentes · cada cargo que aporta al porcentaje
-- Personas del antecedente seleccionado
-- Nombres y antecedentes que forman los porcentajes
-- Todas las candidaturas del filtro y su outcome
-- Tasa de elección de candidaturas propietarias
-- Denominadores de la tasa de elección
+[Descripción, interacciones y capturas en el README](../README.md#19--éxito-electoral)
+
+**Controles.** Cargo, sexo, experiencia electoral, origen y destino, continuidad partidaria y territorial y unidad de análisis.
+
+| Gráfica o visualización | Formato | Variante o lectura |
+| --- | --- | --- |
+| Electa o no electa dentro de cada cargo | Barras | Vista principal |
+| Tasa de elección por sexo | Barras | Vista principal |
+| Qué ocurrió en la carrera de las candidaturas no electas | Barras | Vista principal |
+| Entre quienes repitieron: cuántos años electorales distintos disputaron | Barras | Vista principal |
+| Ruta de todas las personas hasta su primera elección exitosa | Barras | Vista principal |
+| Entre quienes sí resultaron electos: camino hasta la primera elección exitosa | Barras | Vista principal |
+| Después de la primera victoria: cuántas veces volvieron a resultar electas | Barras | Vista principal |
+| Flujos auditables entre una elección y la siguiente · Todas las candidaturas | Flujo Sankey | Vista principal |
+| Matriz de trayectorias entre cargos (incluye el mismo cargo en distintos años) | Matriz térmica | Vista principal |
+| Resultados posteriores · puente entre dos cargos | Barras | Vista principal |
+| Cómo llegaban personas electas al cargo seleccionado | Barras | Vista principal |
+| Cargos ganados anteriormente · personas electas al cargo seleccionado | Barras / Serie / puntos | Vista principal |
+| Cargos disputados sin elección previa · personas electas al cargo seleccionado | Barras / Serie / puntos | Vista principal |
+| Tasa de elección de candidaturas propietarias | Barras | Vista principal |
 
 ## 20 · Explorador de datos
 
-- Explorador de datos
-- Explorar y consultar tablas
-- Catálogo de bases y tablas
-- Diccionario de columnas
-- Consola SQL y Python
-- Centro de datos · consulta personalizable
-- Descargas temáticas
-- Armar mi propia descarga
-- Candidaturas legislativas · 14 870 registros visibles
-- Diccionario interactivo de variables
-- Auditoría de conciliación de nombres · decisiones y pendientes
+[Descripción, interacciones y capturas en el README](../README.md#20--explorador-de-datos)
+
+Centro de datos, catálogo de tablas y consola SQL/Python. La consola puede producir gráficas propias y enviarlas al Visualizador.
 
 ## 21 · Visualizador de datos
 
-- Visualizador de datos
-- Resultados del Explorador de datos
-- Exploración y contraste de datos
-- Dispersión y ajuste lineal
+[Descripción, interacciones y capturas en el README](../README.md#21--visualizador-de-datos)
+
+**Controles.** Universo, arena, unidad de observación, método, variables y color de puntos. Para agrupamiento, cantidad de grupos.
+
+| Gráfica o visualización | Formato | Variante o lectura |
+| --- | --- | --- |
+| Dispersión y ajuste lineal | Dispersión / Serie / puntos | Vista principal |
+| Evolución: mediana y cuartiles | Serie temporal | Método. |
+| Distribuciones por provincia | Cajas | Método. |
+| Agrupamiento K-means | Dispersión | Método. |
+| Cruce de categorías | Matriz térmica | Método. |
+| Matriz de correlaciones | Matriz térmica | Método. |
+| Componentes principales (PCA) | Dispersión | Método. |
+| Gráfica a partir del Explorador | Línea, barras o dispersión | Ejes configurables sobre las columnas recibidas de SQL o Python. |
 
 ## 22 · Metodología y fuentes
 
-- Fuentes, definiciones y alcance
-- Arquitectura y cobertura de fuentes
-- 19 elecciones
-- 84 cantones
-- Distritos administrativos
-- Cuatro segundas rondas
-- Autoría y contexto
-- Qué contiene esta versión
-- Definiciones
-- Lectura de los controles
-- Extensiones documentales
-- Siete archivos de entrada
-- Diferencias documentales conservadas
-- Variantes de escritura unificadas en la integración
-- Glosario metodológico y fórmulas
+[Descripción, interacciones y capturas en el README](../README.md#22--metodología-y-fuentes)
+
+Documentación de fuentes, fórmulas, cobertura y controles.
