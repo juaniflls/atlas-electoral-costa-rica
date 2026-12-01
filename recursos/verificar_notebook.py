@@ -1,9 +1,9 @@
 """Comprueba que los libros de consulta reconstruyen el sitio en una copia temporal."""
 
-import os
 import shutil
 import subprocess
 import sys
+from contextlib import chdir
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
@@ -37,7 +37,6 @@ def copy_tracked_files(destination):
 
 
 def execute_notebook(root):
-    os.chdir(root)
     sys.path.insert(0, str(root))
     notebook = nbformat.read(root / NOTEBOOK, as_version=4)
     shell = InteractiveShell.instance()
@@ -57,7 +56,8 @@ def main():
     with TemporaryDirectory(prefix="atlas-verificacion-") as directory:
         root = Path(directory)
         copy_tracked_files(root)
-        count = execute_notebook(root)
+        with chdir(root):
+            count = execute_notebook(root)
         subprocess.run(
             [sys.executable, "scripts/preparar_pages.py", "--salida", "_site"],
             cwd=root,
