@@ -1,40 +1,70 @@
-"""Verifica el notebook completo sin inflar el archivo con salidas HTML/Plotly.
+"""Comprueba que los libros de consulta reconstruyen el sitio en una copia temporal."""
 
-Ejecuta todos los cálculos y la generación del HTML. Durante esta verificación
-las llamadas de presentación `display()` y `show()` se silencian después de la
-celda de entorno; el código del notebook no se modifica y al usar Run All en
-Jupyter vuelve a mostrar todas las figuras normalmente.
-"""
+import os
+import shutil
+import subprocess
+import sys
 from pathlib import Path
-import os, nbformat
-from IPython.core.interactiveshell import InteractiveShell
-from IPython.utils.capture import capture_output
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile
 
-root=Path(__file__).resolve().parent.parent
-p=root/'Atlas_Electoral_V12_VERIFICADO.ipynb'
-os.chdir(root)
-n=nbformat.read(p,as_version=4)
-shell=InteractiveShell.instance();count=0
-for idx,cell in enumerate(n.cells):
-    if cell.cell_type!='code':continue
-    count+=1;cell.execution_count=count;cell.outputs=[]
-    with capture_output(stdout=True,stderr=True,display=False) as captured:
-        result=shell.run_cell(cell.source,store_history=False)
-    if captured.stdout:cell.outputs.append(nbformat.v4.new_output('stream',name='stdout',text=captured.stdout))
-    if captured.stderr:cell.outputs.append(nbformat.v4.new_output('stream',name='stderr',text=captured.stderr))
-    error=result.error_before_exec or result.error_in_exec
-    nbformat.write(n,p)
-    print(f'Celda {idx+1}/{len(n.cells)}: '+('ERROR' if error else 'ok'),flush=True)
-    if error:raise error
-    # Evita serializar decenas de MB de representaciones gráficas durante la auditoría.
-    if idx==2:
-        shell.user_ns['display']=lambda *args,**kwargs: None
-        shell.user_ns['show']=lambda *args,**kwargs: None
-n.metadata['atlas_verificacion']={
-    'ejecucion':'Secuencial en IPython; cálculos y HTML reconstruidos desde los siete Excel',
-    'celdas_codigo':count,'errores':0,
-    'salidas_graficas':'Suprimidas solo durante la verificación automática; Run All en Jupyter las muestra normalmente',
-    'version':'2.0'
-}
-nbformat.validate(n);nbformat.write(n,p)
-print('Completado',count,'celdas de código sin errores',flush=True)
+import nbformat
+from IPython import display
+from IPython.core.interactiveshell import InteractiveShell
+
+ROOT = Path(__file__).resolve().parents[1]
+NOTEBOOK = "Atlas_Electoral_Generador.ipynb"
+PUBLIC_PACKAGE = Path("publicacion/Atlas_Bases_Electorales_Publicas.zip")
+CANDIDATURES = "Base_Final_Candidaturas_Diputaciones_1953-2026.xlsx"
+
+
+def copy_tracked_files(destination):
+    paths = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT)
+    for name in paths.decode("utf-8").split("\0"):
+        if not name:
+            continue
+        source = ROOT / name
+        if not source.is_file():
+            raise FileNotFoundError(f"Archivo rastreado ausente en la copia de trabajo: {name}")
+        target = destination / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, target)
+
+    with ZipFile(destination / PUBLIC_PACKAGE) as books:
+        with books.open(CANDIDATURES) as source:
+            with (destination / CANDIDATURES).open("wb") as target:
+                shutil.copyfileobj(source, target)
+
+
+def execute_notebook(root):
+    os.chdir(root)
+    sys.path.insert(0, str(root))
+    notebook = nbformat.read(root / NOTEBOOK, as_version=4)
+    shell = InteractiveShell.instance()
+    display.display = lambda *args, **kwargs: None
+    count = 0
+    for index, cell in enumerate(notebook.cells, 1):
+        if cell.cell_type != "code":
+            continue
+        print(f"Celda {index}/{len(notebook.cells)}", flush=True)
+        result = shell.run_cell(cell.source, store_history=False)
+        result.raise_error()
+        count += 1
+    return count
+
+
+def main():
+    with TemporaryDirectory(prefix="atlas-verificacion-") as directory:
+        root = Path(directory)
+        copy_tracked_files(root)
+        count = execute_notebook(root)
+        subprocess.run(
+            [sys.executable, "scripts/preparar_pages.py", "--salida", "_site"],
+            cwd=root,
+            check=True,
+        )
+        print(f"Verificación completa: {count} celdas de código y artefacto Pages.")
+
+
+if __name__ == "__main__":
+    main()

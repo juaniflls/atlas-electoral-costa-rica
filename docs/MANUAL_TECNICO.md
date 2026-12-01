@@ -39,7 +39,9 @@ El paquete de consulta de Pages está en `publicacion/Atlas_Bases_Electorales_Pu
 
 ## Regeneración local
 
-El ZIP público de consulta contiene los nueve libros de la distribución. Para ensayar la regeneración en una copia del repositorio, extraiga el libro de candidaturas legislativas de ese paquete. Para reproducir un corte específico, verifique antes la procedencia de cada insumo y las reglas de conciliación nominal documentadas para ese corte.
+Desde un clon con las dependencias de desarrollo instaladas, ejecute `python recursos/verificar_notebook.py` para probar el recorrido completo. El verificador copia los archivos rastreados a un directorio temporal, completa la fuente de candidaturas desde el ZIP público, ejecuta las celdas de código en orden y prepara el artefacto de Pages. El comando usa la copia de trabajo actual del repositorio.
+
+El ZIP público de consulta contiene los nueve libros de la distribución. Para ensayar la regeneración en una copia del repositorio, extraiga el libro de candidaturas legislativas de ese paquete. Para reproducir un corte específico, verifique antes la procedencia de cada insumo y las reglas de conciliación nominal documentadas para ese corte. La prueba con los libros de consulta verifica que el sitio se genera. La reproducción exacta de los cruces nominales depende del mismo corte de insumos y de las reglas con que se generó el HTML publicado.
 
 ```bash
 unzip -n publicacion/Atlas_Bases_Electorales_Publicas.zip   Base_Final_Candidaturas_Diputaciones_1953-2026.xlsx
@@ -249,3 +251,10 @@ python -m http.server 8000 --directory _site
 ```
 
 Use una salida vacía por ejecución. Abra Inicio y recorra las 22 secciones desde la barra. Controle la consola del navegador y pruebe las variantes de indicadores, escalas, rondas y métodos. Compare las descargas bajo el prefijo del repositorio. La revisión de una página corriendo y una ejecución de todo el cuaderno son pruebas distintas. Para la evidencia de mantenimiento registre el entorno, la revisión de Git, el hash de fuentes, las pantallas cubiertas y los casos pendientes.
+
+
+### Archivos de ediciones anteriores
+
+- `recursos/atlas_recursos.json` es un inventario local que se regenera al ejecutar el cuaderno. La marca de versión que emite corresponde al paquete de recursos incorporado; la distribución pública se identifica en `CITATION.cff` y en la etiqueta de GitHub.
+- Los manifiestos intermedios y las capas JavaScript de compatibilidad conservan sus identificadores técnicos. La fecha del último commit de un archivo no determina si se usa. Antes de retirarlo, localice sus consumidores y repita la prueba de generación en una copia limpia.
+- Las 37 capturas WebP son la galería vigente del README. El cuaderno incorpora documentación de respaldo con enlaces a las capturas PNG de la galería anterior.

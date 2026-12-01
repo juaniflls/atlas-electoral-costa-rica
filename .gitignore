@@ -14,3 +14,6 @@ salidas/Atlas_Bases_Electorales_Originales/
 /salidas/Atlas_Bases_Electorales_Originales.zip
 /Base_Final_Candidaturas_Diputaciones_1953-2026.xlsx
 /Base_Final_Candidaturas_Diputaciones_1953-2026_ENTREGA.xlsx
+
+# Inventario local escrito al ejecutar el cuaderno
+/recursos/atlas_recursos.json

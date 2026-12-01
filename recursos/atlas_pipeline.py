@@ -60,8 +60,15 @@ def load_sources(root):
         b=(root/name).read_bytes()
         manifest.append({'base':role,'archivo':name,'sha256':hashlib.sha256(b).hexdigest(),'bytes':len(b)})
     raw={k:read_sheet(root/v) for k,v in FILES.items() if k not in ('leg','pres')}
-    expected=['ID candidatura','Año','Provincia','Partido','Tipo de candidatura','Orden en lista','Nombre completo','Sexo','Electa','Cédula','Alias']
-    if list(raw['cand'].columns)!=expected:raise ValueError('La hoja Datos de candidaturas debe contener las 11 columnas exactas descritas en DOCUMENTO_MADRE.md.')
+    required = ['ID candidatura', 'Año', 'Provincia', 'Partido', 'Tipo de candidatura',
+                'Orden en lista', 'Nombre completo', 'Sexo', 'Electa', 'Alias']
+    columns = list(raw['cand'].columns)
+    source_columns = required[:-1] + ['Cédula', required[-1]]
+    if columns not in (required, source_columns):
+        raise ValueError(
+            'La hoja Datos de candidaturas debe contener las columnas de la base '
+            'legislativa, en orden. La columna Cédula es opcional en el paquete de consulta.'
+        )
     if raw['cand']['ID candidatura'].duplicated().any():raise ValueError('ID candidatura duplicados en la base de diputaciones.')
     if raw['cand']['Electa'].map(lambda x:norm(x)=='SI').sum()!=len(raw['electas']):
         raise ValueError('Las marcas Electa de candidaturas no concuerdan con el total de diputaciones electas.')
