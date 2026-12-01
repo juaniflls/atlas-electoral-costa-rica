@@ -8,8 +8,8 @@
   "n_metrics": 21470,
   "n_nomination_rows": 15400,
   "n_catalog_colors": 140,
-  "html_size": 110660912,
-  "html_sha256": "850a5c7da98813acb8b0cd5e60d296e0ced57dba6775f3750a2d6d42e3144d86",
+  "html_size": 110661833,
+  "html_sha256": "8656234b0c120d323c3def613f24e8919a288562cd2513dd1fe7be3a0b88bd7a",
   "source_sha256": {
     "atlas_integracion_territorial.js": "dec94374bdb8a0388fdfc2320113b29f24080ae1c817b261b36a32096d72f881",
     "atlas_integracion_territorial.css": "e479df21c773b0d0345e9df2ca5b5db5432b0b4686672378fcf43b38a44e4b24"
